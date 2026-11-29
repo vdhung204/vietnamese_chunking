@@ -4,4 +4,6 @@
 /evaluation/configs/upgraded_e5_base_underthesea.json -text
 /evaluation/results/review_512_20261129/** -text
 /evaluation/results/review_mlqa_heldout_20261129/** -text
+/evaluation/results/upgraded_smoke_e5base_20261129/** -text
+/evaluation/results/upgraded_smoke_e5base_20261129_final/** -text
 /evaluation/results/upgraded_smoke_e5base_budget_fixed_20261129/** -text

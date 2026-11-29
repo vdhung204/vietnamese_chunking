@@ -1,0 +1,11 @@
+budget,policy,budget_tokenizer,evidence_recall_single_chunk,complete_evidence_coverage_rate,multi_chunk_evidence_coverage_rate,mean_actual_context_tokens,context_budget_utilization,average_retrieved_chunks,method
+400,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,128.0,0.32,6.0,Fixed-size 180 + sentence overlap
+800,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,128.0,0.16,6.0,Fixed-size 180 + sentence overlap
+400,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,128.0,0.32,7.0,Fixed-size matched length
+800,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,128.0,0.16,7.0,Fixed-size matched length
+400,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,128.0,0.32,5.0,Paragraph Chunking
+800,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,128.0,0.16,5.0,Paragraph Chunking
+400,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,128.0,0.32,5.0,Max-Min
+800,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,128.0,0.16,5.0,Max-Min
+400,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,128.0,0.32,6.0,Proposed
+800,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,128.0,0.16,6.0,Proposed
