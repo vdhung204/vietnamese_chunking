@@ -1,0 +1,86 @@
+{
+  "chunking": {
+    "minimum": 129,
+    "target": 194,
+    "maximum": 259,
+    "length_unit": "encoder_tokens",
+    "sentence_splitter": "underthesea"
+  },
+  "matched_target_size": 186,
+  "matched_length_unit": "encoder_tokens",
+  "matched_overlap_sentences": 1,
+  "calibration_statistics": {
+    "legacy_proposed_chunk_content_tokens_on_dev": {
+      "count": 56,
+      "mean": 193.83928571428572,
+      "median": 187.0,
+      "p95": 277,
+      "maximum": 411
+    },
+    "token_proposed_complete_chunk_content_tokens_on_dev": {
+      "count": 61,
+      "mean": 185.95081967213116,
+      "median": 184.0,
+      "p95": 270,
+      "maximum": 329
+    },
+    "encoder_input_window": 512,
+    "empty_passage_prefix_and_special_tokens": 4,
+    "safe_content_limit_before_overlap": 460,
+    "dev_overflow_count_after_calibration": 0,
+    "adjustments": []
+  },
+  "selection_rule": "Initial token target is rounded mean complete Proposed chunk token length on dev under legacy whitespace segmentation. MIN/MAX retain 2/3 and 4/3 ratios; a 48-token prefix/special/overlap reserve caps MAX. If upgraded chunks overflow, the full range is downscaled by a fixed 10% step on dev only. Matched baseline target is rounded mean complete Proposed token length after this calibration, with one-sentence overlap.",
+  "overflow_policy": "split",
+  "overflow_policy_description": "Overlong encoder inputs are re-sliced at tokenizer character offsets; each emitted segment is recorded as a length-limited variant, and actual truncation remains disabled.",
+  "encoder": {
+    "model_name": "intfloat/multilingual-e5-base",
+    "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+    "device": "cpu",
+    "batch_size": 4,
+    "max_seq_length": null,
+    "overflow_policy": "split",
+    "cache_size": 8192,
+    "query_prefix": null,
+    "passage_prefix": null,
+    "similarity_prefix": null,
+    "tokenizer": "intfloat/multilingual-e5-base",
+    "actual_max_seq_length": 512,
+    "prefixes": {
+      "query": "query: ",
+      "passage": "passage: ",
+      "similarity": "query: "
+    },
+    "runtime_statistics": {
+      "mean_token_length": 47.88775510204081,
+      "median_token_length": 44.0,
+      "p95_token_length": 86,
+      "maximum_token_length": 144,
+      "overflow_count": 0,
+      "overflow_rate": 0.0,
+      "actual_truncation_count": 0,
+      "overflow_split_count": 0,
+      "overflow_split_segments": 0,
+      "encoded_inputs": 98,
+      "input_checks": 98,
+      "by_role": {
+        "similarity": 98
+      },
+      "cache": {
+        "hits": 0,
+        "misses": 98,
+        "maxsize": 8192,
+        "currsize": 98
+      }
+    }
+  },
+  "provenance": {
+    "calibrated_at": "2026-11-29T23:06:57.120335+07:00",
+    "python": "3.13.5",
+    "dev_documents": 50,
+    "dev_file": "data\\benchmark\\xquad_vi\\paragraph\\dev\\documents.json",
+    "dev_sha256": "93492fc1ae8d754e04a5aade55fb687e722a4269458ea96976459168c08a69d1",
+    "git_commit": "5444e2c471074c55c0fd27507e9d38e73bcc1a2f",
+    "test_data_read": false
+  }
+}

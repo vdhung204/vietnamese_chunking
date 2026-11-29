@@ -1,8 +1,10 @@
 import importlib.util
 from pathlib import Path
+import sys
 import unittest
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 SOURCE = Path(__file__).resolve().parents[1] / "src" / "baseline_chunker.py"
 SPEC = importlib.util.spec_from_file_location("baseline_under_test", SOURCE)
 BASELINE = importlib.util.module_from_spec(SPEC)

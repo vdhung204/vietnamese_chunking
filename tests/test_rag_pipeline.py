@@ -15,6 +15,7 @@ from rag.embedder import SharedEmbedder
 from rag.retriever import CosineRetriever
 from rag.rag_pipeline import RAGPipeline
 from rag.llm_client import LLMClient, GenerationConfig
+from encoder import EncoderConfig, SentenceEncoder
 
 
 class FakeModel:
@@ -95,6 +96,45 @@ class RAGTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_benchmark([dict(id='d', text='A')],
                                [dict(id='q', document_id='d', question='Q', gold_evidence='missing')])
+
+    def test_pipeline_splits_overlong_chunks_and_records_the_length_limited_variant(self):
+        import re
+
+        class Tokenizer:
+            name_or_path = 'fake-e5-tokenizer'
+            model_max_length = 8
+
+            def encode(self, text, add_special_tokens=True):
+                tokens = text.split()
+                return ([101, *range(len(tokens)), 102] if add_special_tokens
+                        else list(range(len(tokens))))
+
+            def __call__(self, text, add_special_tokens=False, return_offsets_mapping=False):
+                offsets = [(match.start(), match.end()) for match in re.finditer(r'\S+', text)]
+                return {'input_ids': list(range(len(offsets))), 'offset_mapping': offsets}
+
+        class Model:
+            max_seq_length = 8
+            device = 'cpu'
+
+            def encode(self, texts, **kwargs):
+                return np.asarray([[float(len(text)), 1.] for text in texts], dtype=np.float32)
+
+        encoder = SentenceEncoder(
+            EncoderConfig(model_name='intfloat/multilingual-e5-base', device='cpu',
+                          overflow_policy='split'),
+            model=Model(), tokenizer=Tokenizer(),
+        )
+        text = 'one two three four five six seven eight nine ten eleven'
+        pipeline = RAGPipeline(lambda value: [value], SharedEmbedder(encoder=encoder))
+        pipeline.index_documents([dict(id='d', text=text)])
+        self.assertEqual(pipeline.overflow_split_chunks, 1)
+        self.assertGreater(len(pipeline.chunks), 1)
+        self.assertTrue(all(chunk['overflow_split'] for chunk in pipeline.chunks))
+        self.assertTrue(all(chunk['encoder_input_tokens'] <= encoder.max_seq_length
+                            for chunk in pipeline.chunks))
+        self.assertEqual(''.join(chunk['text'] for chunk in pipeline.chunks), text)
+        self.assertEqual(encoder.statistics()['actual_truncation_count'], 0)
 
 
 if __name__ == '__main__':

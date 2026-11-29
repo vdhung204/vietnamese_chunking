@@ -1,0 +1,129 @@
+{
+  "checks": [
+    "every saved context recounted without tokenizer truncation",
+    "context never exceeds its budget",
+    "single-chunk hits and aggregates recomputed",
+    "full-ranking evidence rank checked for prefix selection",
+    "no truncation during encoding"
+  ],
+  "views": {
+    "mlqa": [
+      {
+        "method": "Proposed",
+        "budget": 400,
+        "questions": 340,
+        "hits": 251,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Proposed",
+        "budget": 800,
+        "questions": 340,
+        "hits": 271,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 4,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Max-Min",
+        "budget": 400,
+        "questions": 340,
+        "hits": 187,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 398
+      },
+      {
+        "method": "Max-Min",
+        "budget": 800,
+        "questions": 340,
+        "hits": 233,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 796
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 400,
+        "questions": 340,
+        "hits": 258,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 398
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 800,
+        "questions": 340,
+        "hits": 283,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 6,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 400,
+        "questions": 340,
+        "hits": 258,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 399
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 800,
+        "questions": 340,
+        "hits": 276,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 6,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 400,
+        "questions": 340,
+        "hits": 256,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 399
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 800,
+        "questions": 340,
+        "hits": 276,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 9,
+        "max_context_tokens": 798
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 400,
+        "questions": 340,
+        "hits": 185,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 800,
+        "questions": 340,
+        "hits": 232,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 799
+      }
+    ]
+  },
+  "artifact_sha256": {
+    "mlqa/context_budget_results.csv": "0087e17731d3388b5dd9de61b490f9640ee1eebd80e0219336e1137cb2d36f6a",
+    "mlqa/encoder_overflow_statistics.csv": "ad59b22fa6b6e2f7f5bbbeb5653f5537dadea894fbd26e60ac24e09aaa60a6f0",
+    "mlqa/rag_comparison.csv": "b02d9aedf18cf8c6cd9beb598527aea728d384462cac02c9b314df62c614a574",
+    "mlqa/rag_comparison.json.gz": "a23f8ff1914c1a129eec6db22fee3e17b027f98fee1cc772a15aff05a15e3242",
+    "protocol.json": "7ded5ba5ce93af15bb1be3aaba50c1e4b5e60590904854a6788a2fd2fbf3e0ce"
+  },
+  "source_differs_from_run": []
+}

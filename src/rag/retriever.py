@@ -20,12 +20,13 @@ class CosineRetriever:
         if len(chunks) != len(self.embeddings):
             raise ValueError("Chunk/embedding count mismatch")
 
-    def retrieve_vectors(self, query_embeddings, top_k=5):
+    def retrieve_vectors(self, query_embeddings, top_k=5, *, decorate_top_k=None):
         if isinstance(top_k, bool) or not isinstance(top_k, int) or top_k < 1:
             raise ValueError("top_k must be a positive integer")
         scores = normalize_rows(query_embeddings) @ self.embeddings.T
+        annotated = top_k if decorate_top_k is None else decorate_top_k
         return [
-            [dict(self.chunks[i], score=float(row[i]), rank=rank)
+            [dict(self.chunks[i], score=float(row[i]), rank=rank) if rank <= annotated else self.chunks[i]
              for rank, i in enumerate(np.argsort(-row, kind="stable")[:top_k], 1)]
             for row in scores
         ]

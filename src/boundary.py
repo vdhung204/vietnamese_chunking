@@ -12,7 +12,9 @@ class CandidateBoundary:
     prev_sentence: str | None
     next_sentence: str | None
 
-def create_candidate_boundaries(sentences: list[str]) -> list[CandidateBoundary]:
+def create_candidate_boundaries(
+    sentences: list[str], length_counter=None
+) -> list[CandidateBoundary]:
     """create candidate boundary
 
     Parameters
@@ -28,11 +30,15 @@ def create_candidate_boundaries(sentences: list[str]) -> list[CandidateBoundary]
     if sentences is None or len(sentences) < 2:
         return []
 
-    cumulative_tokens = 0
     boundaries = []
 
     for i in range(len(sentences) - 1):
-        cumulative_tokens += len(sentences[i].split())
+        if length_counter is None:
+            # Legacy behavior: whitespace units accumulated sentence by sentence.
+            cumulative_tokens = sum(len(sentence.split()) for sentence in sentences[:i + 1])
+        else:
+            # Encode the joined core text; subword tokenization is not additive.
+            cumulative_tokens = length_counter(" ".join(sentences[:i + 1]))
         prev_sentence = sentences[i - 1] if i > 0 else None
         left_sentence = sentences[i]
         right_sentence = sentences[i + 1]

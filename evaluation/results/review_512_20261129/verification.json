@@ -1,0 +1,400 @@
+{
+  "checks": [
+    "every saved context recounted without tokenizer truncation",
+    "context never exceeds its budget",
+    "single-chunk hits and aggregates recomputed",
+    "full-ranking evidence rank checked for prefix selection",
+    "no truncation during encoding"
+  ],
+  "views": {
+    "stress": [
+      {
+        "method": "Proposed",
+        "budget": 400,
+        "questions": 24,
+        "hits": 19,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 393
+      },
+      {
+        "method": "Proposed",
+        "budget": 800,
+        "questions": 24,
+        "hits": 24,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 796
+      },
+      {
+        "method": "Proposed without R",
+        "budget": 400,
+        "questions": 24,
+        "hits": 19,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 393
+      },
+      {
+        "method": "Proposed without R",
+        "budget": 800,
+        "questions": 24,
+        "hits": 24,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 796
+      }
+    ],
+    "paragraph": [
+      {
+        "method": "Proposed",
+        "budget": 400,
+        "questions": 957,
+        "hits": 880,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Proposed",
+        "budget": 800,
+        "questions": 957,
+        "hits": 923,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 9,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Max-Min",
+        "budget": 400,
+        "questions": 957,
+        "hits": 844,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Max-Min",
+        "budget": 800,
+        "questions": 957,
+        "hits": 913,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 400,
+        "questions": 957,
+        "hits": 887,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 800,
+        "questions": 957,
+        "hits": 923,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 12,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 400,
+        "questions": 957,
+        "hits": 877,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 800,
+        "questions": 957,
+        "hits": 925,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 8,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 400,
+        "questions": 957,
+        "hits": 873,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 800,
+        "questions": 957,
+        "hits": 925,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 400,
+        "questions": 957,
+        "hits": 851,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 800,
+        "questions": 957,
+        "hits": 920,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 800
+      }
+    ],
+    "article": [
+      {
+        "method": "Proposed",
+        "budget": 400,
+        "questions": 957,
+        "hits": 819,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Proposed",
+        "budget": 800,
+        "questions": 957,
+        "hits": 885,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Max-Min",
+        "budget": 400,
+        "questions": 957,
+        "hits": 0,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 0
+      },
+      {
+        "method": "Max-Min",
+        "budget": 800,
+        "questions": 957,
+        "hits": 87,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 760
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 400,
+        "questions": 957,
+        "hits": 789,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 800,
+        "questions": 957,
+        "hits": 894,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 400,
+        "questions": 957,
+        "hits": 802,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 800,
+        "questions": 957,
+        "hits": 893,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 400,
+        "questions": 957,
+        "hits": 783,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 800,
+        "questions": 957,
+        "hits": 894,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 400,
+        "questions": 957,
+        "hits": 851,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 800,
+        "questions": 957,
+        "hits": 920,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 800
+      }
+    ],
+    "mlqa": [
+      {
+        "method": "Proposed",
+        "budget": 400,
+        "questions": 1160,
+        "hits": 800,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Proposed",
+        "budget": 800,
+        "questions": 1160,
+        "hits": 900,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 19,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Max-Min",
+        "budget": 400,
+        "questions": 1160,
+        "hits": 589,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 399
+      },
+      {
+        "method": "Max-Min",
+        "budget": 800,
+        "questions": 1160,
+        "hits": 730,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 3,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 400,
+        "questions": 1160,
+        "hits": 812,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 800,
+        "questions": 1160,
+        "hits": 906,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 50,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 400,
+        "questions": 1160,
+        "hits": 805,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 800,
+        "questions": 1160,
+        "hits": 885,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 22,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 400,
+        "questions": 1160,
+        "hits": 807,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 800,
+        "questions": 1160,
+        "hits": 887,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 18,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 400,
+        "questions": 1160,
+        "hits": 593,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 399
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 800,
+        "questions": 1160,
+        "hits": 729,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 2,
+        "max_context_tokens": 800
+      }
+    ]
+  },
+  "artifact_sha256": {
+    "article/context_budget_results.csv": "e13fd9cd5ef106b649e36763aabb740de33f4ab73aec6e988d19e1c51933a330",
+    "article/encoder_overflow_statistics.csv": "b5f6ac7bb3e76ce11e8de59ae26157b3dfb64553d38782cadb8c8b331747a48e",
+    "article/rag_comparison.csv": "408ab24d70a172f153837cb8b40480a08cdb952c292ec6dfa28dc62eb5341242",
+    "article/rag_comparison.json.gz": "e268e7cc932355fba6f3c8a30096e74927d44b70db0d5809b2f3a0bb386a451a",
+    "mlqa/context_budget_results.csv": "9865ab70989769d63e2b2c0023e7dfb0b6dddcdd0cb42ca727f4d956c1f87f76",
+    "mlqa/encoder_overflow_statistics.csv": "96275700d8c161a033f991ece0fe8605f2fcadc32e1a8e7f0d76039505a9be70",
+    "mlqa/rag_comparison.csv": "4753f8711ac60553b058332e1534a0daef728804804d7d6794731f272a2a6e4d",
+    "mlqa/rag_comparison.json.gz": "f1f8d4323f584f3694e88efd395f510d7b98828a6168457e6e9a71a05369a46b",
+    "paragraph/context_budget_results.csv": "dc3ea3c8a92054809e1a706b41753ec4b92a11edc309be16f42ccd22a802293e",
+    "paragraph/encoder_overflow_statistics.csv": "e4d4438056029cf01e19bf2a8e3ccfff444fb54478f40aa5be7bef79bb5aa2c6",
+    "paragraph/rag_comparison.csv": "4c715ed20713458a2b6eceab5624bfd5933ea4f7d529319f772009d99b515b9f",
+    "paragraph/rag_comparison.json.gz": "8bbd9f877dfcb220fa1e4682be1f48b585333bde511dab37e9e003a564a62e14",
+    "protocol.json": "9d9860c41347818d227c58c1e937bc77139634873f68b43689e31061d4c5307c",
+    "stress/ablation.json": "962e8e5304a3e9793841c11e6031ec8cfe8fa98e7cc9c308507f002835b60872",
+    "stress/context_budget_results.csv": "de5e953fd3af506302f895d8e9128c9a0f7ccc3c1d0761e81a9acf6f4e43412a",
+    "stress/encoder_overflow_statistics.csv": "75a2a6493099e1d801aa17ccf98fb92e7ca8223fa9e09cfbdeaa4d182b91e68d",
+    "stress/rag_comparison.csv": "a413adf35506aefe212743b69fd4da5756a734e06f6288374ffe0fb7b9a7062a",
+    "stress/rag_comparison.json.gz": "b65265c99a4f797a29c8b15e26ae4825bd45dc7e9203f9ce34ccbb0500cc99b0"
+  },
+  "source_differs_from_run": []
+}

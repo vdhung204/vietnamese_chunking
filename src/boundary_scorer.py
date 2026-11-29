@@ -12,19 +12,26 @@ SIZE_WEIGHT = 0.3
 SEMANTIC_WEIGHT = 0.5
 DEPENDENCY_WEIGHT = 0.6
 
-def calculate_size_score(token_count):
-    if token_count < MIN_TOKENS or token_count > MAX_TOKENS:
+def _active_sizes(config=None):
+    if config is None:
+        return MIN_TOKENS, TARGET_TOKENS, MAX_TOKENS
+    return config.minimum, config.target, config.maximum
+
+
+def calculate_size_score(token_count, config=None):
+    minimum, target, maximum = _active_sizes(config)
+    if token_count < minimum or token_count > maximum:
         return 0.0
 
-    if token_count <= TARGET_TOKENS:
+    if token_count <= target:
         score = (
-            (token_count - MIN_TOKENS)
-            / (TARGET_TOKENS - MIN_TOKENS)
+            (token_count - minimum)
+            / (target - minimum)
         )
     else:
         score = (
-            (MAX_TOKENS - token_count)
-            / (MAX_TOKENS - TARGET_TOKENS)
+            (maximum - token_count)
+            / (maximum - target)
         )
 
     return round(score, 2)
@@ -74,12 +81,15 @@ def normalize_semantic_drops(semantic_drops: list[CandidateBoundary]) -> list[fl
 
     return normalized_drops
 
-def score_boundaries(boundaries: list[CandidateBoundary]) -> list[float]:
+def score_boundaries(boundaries: list[CandidateBoundary], config=None) -> list[float]:
+
+    minimum, _target, maximum = _active_sizes(config)
+    risk_weight = DEPENDENCY_WEIGHT if config is None or config.risk_weight is None else config.risk_weight
 
     valid_indices = [
         i
         for i, boundary in enumerate(boundaries)
-        if MIN_TOKENS <= boundary.token_count <= MAX_TOKENS
+        if minimum <= boundary.token_count <= maximum
     ]
     if not valid_indices:
         return [float('-inf') for _ in boundaries]
@@ -100,7 +110,7 @@ def score_boundaries(boundaries: list[CandidateBoundary]) -> list[float]:
         boundary = boundaries[boundary_index]
 
         size_score = calculate_size_score(
-            boundary.token_count
+            boundary.token_count, config
         )
 
         dependency_score = dependency_risk(
@@ -113,7 +123,7 @@ def score_boundaries(boundaries: list[CandidateBoundary]) -> list[float]:
         final_score = (
             SIZE_WEIGHT * size_score
             + SEMANTIC_WEIGHT * semantic_score
-            - DEPENDENCY_WEIGHT * dependency_score
+            - risk_weight * dependency_score
         )
 
         scores[boundary_index] = final_score

@@ -1,0 +1,89 @@
+{
+  "checks": "Recounted every selected context without truncation",
+  "records": [
+    {
+      "method": "Fixed-size 180 + sentence overlap",
+      "budget": 400,
+      "questions": 23,
+      "max_recounted_tokens": 361,
+      "mean_recounted_tokens": 268.60869565217394
+    },
+    {
+      "method": "Fixed-size 180 + sentence overlap",
+      "budget": 800,
+      "questions": 23,
+      "max_recounted_tokens": 764,
+      "mean_recounted_tokens": 764.0
+    },
+    {
+      "method": "Fixed-size matched length",
+      "budget": 400,
+      "questions": 23,
+      "max_recounted_tokens": 383,
+      "mean_recounted_tokens": 315.0869565217391
+    },
+    {
+      "method": "Fixed-size matched length",
+      "budget": 800,
+      "questions": 23,
+      "max_recounted_tokens": 790,
+      "mean_recounted_tokens": 711.2173913043479
+    },
+    {
+      "method": "Paragraph Chunking",
+      "budget": 400,
+      "questions": 23,
+      "max_recounted_tokens": 361,
+      "mean_recounted_tokens": 268.60869565217394
+    },
+    {
+      "method": "Paragraph Chunking",
+      "budget": 800,
+      "questions": 23,
+      "max_recounted_tokens": 764,
+      "mean_recounted_tokens": 764.0
+    },
+    {
+      "method": "Max-Min",
+      "budget": 400,
+      "questions": 23,
+      "max_recounted_tokens": 361,
+      "mean_recounted_tokens": 268.60869565217394
+    },
+    {
+      "method": "Max-Min",
+      "budget": 800,
+      "questions": 23,
+      "max_recounted_tokens": 764,
+      "mean_recounted_tokens": 764.0
+    },
+    {
+      "method": "Max-Min capped",
+      "budget": 400,
+      "questions": 23,
+      "max_recounted_tokens": 389,
+      "mean_recounted_tokens": 335.1304347826087
+    },
+    {
+      "method": "Max-Min capped",
+      "budget": 800,
+      "questions": 23,
+      "max_recounted_tokens": 764,
+      "mean_recounted_tokens": 764.0
+    },
+    {
+      "method": "Proposed",
+      "budget": 400,
+      "questions": 23,
+      "max_recounted_tokens": 396,
+      "mean_recounted_tokens": 315.4347826086956
+    },
+    {
+      "method": "Proposed",
+      "budget": 800,
+      "questions": 23,
+      "max_recounted_tokens": 778,
+      "mean_recounted_tokens": 713.0869565217391
+    }
+  ]
+}

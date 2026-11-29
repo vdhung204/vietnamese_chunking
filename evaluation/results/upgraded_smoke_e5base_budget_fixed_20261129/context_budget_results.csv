@@ -1,0 +1,13 @@
+budget,policy,budget_tokenizer,evidence_recall_single_chunk,complete_evidence_coverage_rate,multi_chunk_evidence_coverage_rate,mean_actual_context_tokens,context_budget_utilization,average_retrieved_chunks,hits_past_five,method
+400,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,0.9565217391304348,0.9565217391304348,0.0,268.60869565217394,0.6715217391304349,1.7826086956521738,0,Fixed-size 180 + sentence overlap
+800,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,764.0,0.955,5.0,0,Fixed-size 180 + sentence overlap
+400,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,315.0869565217391,0.7877173913043478,2.391304347826087,0,Fixed-size matched length
+800,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,711.2173913043479,0.8890217391304348,5.913043478260869,0,Fixed-size matched length
+400,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,0.9565217391304348,0.9565217391304348,0.0,268.60869565217394,0.6715217391304349,1.7826086956521738,0,Paragraph Chunking
+800,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,764.0,0.955,5.0,0,Paragraph Chunking
+400,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,0.9565217391304348,0.9565217391304348,0.0,268.60869565217394,0.6715217391304349,1.7826086956521738,0,Max-Min
+800,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,764.0,0.955,5.0,0,Max-Min
+400,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,335.1304347826087,0.8378260869565217,2.217391304347826,0,Max-Min capped
+800,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,764.0,0.955,6.0,0,Max-Min capped
+400,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,315.4347826086956,0.788586956521739,2.130434782608696,0,Proposed
+800,stop_before_overflow,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,1.0,0.0,713.0869565217391,0.891358695652174,4.869565217391305,0,Proposed

@@ -1,0 +1,338 @@
+[
+  {
+    "id": "lc-01",
+    "family": "nếu–thì",
+    "layout": "cross",
+    "question": "Bộ điều khiển xử lý ra sao khi áp suất bình thấp và điều kiện kích hoạt gồm những gì?",
+    "evidence": [
+      "Nếu áp suất bình chứa giảm dưới hai bar trong khi bơm chính đang chạy thì cần chú ý dấu hiệu nào?",
+      "Khi đó thì bộ điều khiển phải ngắt bơm chính và bật đèn vàng."
+    ],
+    "paragraphs": [
+      "Buổi hướng dẫn về bảo vệ máy bơm bắt đầu bằng việc kiểm tra danh mục thiết bị cần dùng và ghi tên người chịu trách nhiệm vào sổ theo dõi của nhóm. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Nếu áp suất bình chứa giảm dưới hai bar trong khi bơm chính đang chạy thì cần chú ý dấu hiệu nào? Khi đó thì bộ điều khiển phải ngắt bơm chính và bật đèn vàng. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-02",
+    "family": "nếu–thì",
+    "layout": "cross",
+    "question": "Nêu ngưỡng nhiệt, thời gian và hành động bảo vệ mẫu trong tình huống khẩn.",
+    "evidence": [
+      "Nếu nhiệt kế tại cửa phòng lạnh báo quá tám độ trong mười phút liên tục thì xử lý thế nào?",
+      "Trong tình huống đó thì người phụ trách chuyển các mẫu sang phòng dự phòng."
+    ],
+    "paragraphs": [
+      "Tài liệu hướng dẫn theo dõi phòng lạnh được đặt tại bàn thao tác cùng với phiếu ghi chép, bản mô tả các bước và danh sách phân ca đã được xác nhận. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Nếu nhiệt kế tại cửa phòng lạnh báo quá tám độ trong mười phút liên tục thì xử lý thế nào? Trong tình huống đó thì người phụ trách chuyển các mẫu sang phòng dự phòng. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-03",
+    "family": "nếu–thì",
+    "layout": "cross",
+    "question": "Thẻ bị hỏng ở đâu mới kích hoạt quy trình đối chiếu, và thẻ mới dùng mã nào?",
+    "evidence": [
+      "Nếu thẻ kiểm kê bị rách ở mép chứa mã hiện vật thì phải làm gì?",
+      "Lúc đó thì nhân viên đối chiếu ảnh trong sổ và lập thẻ thay thế có cùng mã."
+    ],
+    "paragraphs": [
+      "Trước khi làm việc với nội dung quản lý hiện vật, người hướng dẫn giới thiệu bảng ký hiệu của môn học và cách lưu lại các quan sát phát sinh trong buổi thực hành. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Một lượt minh họa được thực hiện trước buổi chính để người mới làm quen với thiết bị và nhận biết các trạng thái được mô tả trong tài liệu. Nếu thẻ kiểm kê bị rách ở mép chứa mã hiện vật thì phải làm gì? Lúc đó thì nhân viên đối chiếu ảnh trong sổ và lập thẻ thay thế có cùng mã. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-04",
+    "family": "nếu–thì",
+    "layout": "cross",
+    "question": "Tại ngưỡng nào nhóm thực hành phải ngừng lấy mẫu và báo cho ai?",
+    "evidence": [
+      "Nếu mực nước vượt vạch cam hai lần liên tiếp trong cùng một ca thì sinh viên cần phản ứng thế nào?",
+      "Khi điều đó xảy ra thì nhóm ngừng lấy mẫu và báo cho trạm trực."
+    ],
+    "paragraphs": [
+      "Buổi hướng dẫn về thực hành thủy văn bắt đầu bằng việc kiểm tra danh mục thiết bị cần dùng và ghi tên người chịu trách nhiệm vào sổ theo dõi của nhóm. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Nếu mực nước vượt vạch cam hai lần liên tiếp trong cùng một ca thì sinh viên cần phản ứng thế nào? Khi điều đó xảy ra thì nhóm ngừng lấy mẫu và báo cho trạm trực. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-05",
+    "family": "nếu–thì",
+    "layout": "cross",
+    "question": "Điều kiện nào khiến trợ giảng phải gửi phiếu đổi lịch và cần xác nhận của ai?",
+    "evidence": [
+      "Nếu lớp chuyển lịch sau khi phòng thiết bị đã khóa sổ thì ai xử lý yêu cầu?",
+      "Trong trường hợp đó thì trợ giảng gửi phiếu đổi lịch có xác nhận của giảng viên."
+    ],
+    "paragraphs": [
+      "Tài liệu hướng dẫn đăng ký phòng học được đặt tại bàn thao tác cùng với phiếu ghi chép, bản mô tả các bước và danh sách phân ca đã được xác nhận. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Nếu lớp chuyển lịch sau khi phòng thiết bị đã khóa sổ thì ai xử lý yêu cầu? Trong trường hợp đó thì trợ giảng gửi phiếu đổi lịch có xác nhận của giảng viên. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-06",
+    "family": "nếu–thì",
+    "layout": "cross",
+    "question": "Tệp nào thiếu khiến gói bị cách ly và việc cách ly phục vụ mục đích gì?",
+    "evidence": [
+      "Nếu gói sao lưu mất tệp chữ ký sau khi truyền xong thì có được nhập kho không?",
+      "Trong trường hợp đó thì kỹ thuật viên đưa gói vào khu cách ly để xác minh."
+    ],
+    "paragraphs": [
+      "Trước khi làm việc với nội dung sao lưu dữ liệu, người hướng dẫn giới thiệu bảng ký hiệu của môn học và cách lưu lại các quan sát phát sinh trong buổi thực hành. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Một lượt minh họa được thực hiện trước buổi chính để người mới làm quen với thiết bị và nhận biết các trạng thái được mô tả trong tài liệu. Nếu gói sao lưu mất tệp chữ ký sau khi truyền xong thì có được nhập kho không? Trong trường hợp đó thì kỹ thuật viên đưa gói vào khu cách ly để xác minh. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-07",
+    "family": "nếu–thì",
+    "layout": "same",
+    "question": "Chứng từ rơi vào tình huống nào sẽ phải mang nhãn gì?",
+    "evidence": [
+      "Nếu mã lô trên chứng từ trùng với lô đã hủy",
+      "thì thủ kho gắn nhãn chờ đối chiếu"
+    ],
+    "paragraphs": [
+      "Buổi hướng dẫn về phân loại chứng từ bắt đầu bằng việc kiểm tra danh mục thiết bị cần dùng và ghi tên người chịu trách nhiệm vào sổ theo dõi của nhóm. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Nếu mã lô trên chứng từ trùng với lô đã hủy, thì thủ kho gắn nhãn chờ đối chiếu. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-08",
+    "family": "nếu–thì",
+    "layout": "same",
+    "question": "Khi nào phải lau bộ phận cảm biến và thao tác cần diễn ra trước bước nào?",
+    "evidence": [
+      "Nếu cảm biến báo bụi ở hai lần quét liền nhau",
+      "thì sinh viên lau kính cảm biến trước lần đo sau"
+    ],
+    "paragraphs": [
+      "Tài liệu hướng dẫn thực hành bằng máy quét được đặt tại bàn thao tác cùng với phiếu ghi chép, bản mô tả các bước và danh sách phân ca đã được xác nhận. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Nếu cảm biến báo bụi ở hai lần quét liền nhau, thì sinh viên lau kính cảm biến trước lần đo sau. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-09",
+    "family": "vì–nên",
+    "layout": "cross",
+    "question": "Rủi ro nào khiến mẫu đất cần khay riêng và nhóm phải thay dụng cụ ra sao?",
+    "evidence": [
+      "Mẫu đất được xếp sang khay riêng vì lớp bột mịn có thể nhiễm từ khay cũ.",
+      "Do nguy cơ đó, nhóm nên dùng thìa sạch cho mỗi lần chuyển mẫu."
+    ],
+    "paragraphs": [
+      "Trước khi làm việc với nội dung lưu mẫu đất, người hướng dẫn giới thiệu bảng ký hiệu của môn học và cách lưu lại các quan sát phát sinh trong buổi thực hành. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Một lượt minh họa được thực hiện trước buổi chính để người mới làm quen với thiết bị và nhận biết các trạng thái được mô tả trong tài liệu. Mẫu đất được xếp sang khay riêng vì lớp bột mịn có thể nhiễm từ khay cũ. Do nguy cơ đó, nhóm nên dùng thìa sạch cho mỗi lần chuyển mẫu. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-10",
+    "family": "vì–nên",
+    "layout": "cross",
+    "question": "Vì sao bản ghi buổi chiều bị loại và ca đo bù nên diễn ra lúc nào?",
+    "evidence": [
+      "Ca đo buổi chiều bị loại vì tiếng quạt gió lấn át âm thanh thử.",
+      "Do tình trạng đó, nhóm nên đo bù vào đầu buổi sáng hôm sau."
+    ],
+    "paragraphs": [
+      "Buổi hướng dẫn về ghi nhận âm thanh bắt đầu bằng việc kiểm tra danh mục thiết bị cần dùng và ghi tên người chịu trách nhiệm vào sổ theo dõi của nhóm. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Ca đo buổi chiều bị loại vì tiếng quạt gió lấn át âm thanh thử. Do tình trạng đó, nhóm nên đo bù vào đầu buổi sáng hôm sau. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-11",
+    "family": "vì–nên",
+    "layout": "cross",
+    "question": "Đặc điểm nào khiến tệp màu xanh cần lưu riêng và bộ phận tiếp nhận nên làm gì trước khi đóng dấu?",
+    "evidence": [
+      "Tệp màu xanh được lưu riêng vì nhãn hiện tại giống nhãn của hồ sơ tạm.",
+      "Do dễ nhầm, bộ phận tiếp nhận nên đối chiếu mã trước khi đóng dấu."
+    ],
+    "paragraphs": [
+      "Tài liệu hướng dẫn sắp xếp hồ sơ giấy được đặt tại bàn thao tác cùng với phiếu ghi chép, bản mô tả các bước và danh sách phân ca đã được xác nhận. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Tệp màu xanh được lưu riêng vì nhãn hiện tại giống nhãn của hồ sơ tạm. Do dễ nhầm, bộ phận tiếp nhận nên đối chiếu mã trước khi đóng dấu. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-12",
+    "family": "vì–nên",
+    "layout": "cross",
+    "question": "Điều gì làm đường bao cũ sai lệch và nhóm cần lấy ảnh ở thời điểm nào?",
+    "evidence": [
+      "Nhóm loại đường bao từ ảnh cũ vì bờ cát dịch chuyển sau trận lũ.",
+      "Với thay đổi đó, nhóm nên vẽ lại đường bao bằng ảnh chụp tuần này."
+    ],
+    "paragraphs": [
+      "Trước khi làm việc với nội dung thực hành bản đồ, người hướng dẫn giới thiệu bảng ký hiệu của môn học và cách lưu lại các quan sát phát sinh trong buổi thực hành. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Một lượt minh họa được thực hiện trước buổi chính để người mới làm quen với thiết bị và nhận biết các trạng thái được mô tả trong tài liệu. Nhóm loại đường bao từ ảnh cũ vì bờ cát dịch chuyển sau trận lũ. Với thay đổi đó, nhóm nên vẽ lại đường bao bằng ảnh chụp tuần này. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-13",
+    "family": "vì–nên",
+    "layout": "cross",
+    "question": "Vì sao thùng sách để cạnh quầy và người trực phải tra mã ở đâu?",
+    "evidence": [
+      "Thủ thư để thùng cạnh quầy vì mã sách mới chưa đồng bộ với hệ thống.",
+      "Do sai lệch đó, người trực nên kiểm mã trên sổ giấy trước khi xếp sách lên giá."
+    ],
+    "paragraphs": [
+      "Buổi hướng dẫn về kiểm kê phòng đọc bắt đầu bằng việc kiểm tra danh mục thiết bị cần dùng và ghi tên người chịu trách nhiệm vào sổ theo dõi của nhóm. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Thủ thư để thùng cạnh quầy vì mã sách mới chưa đồng bộ với hệ thống. Do sai lệch đó, người trực nên kiểm mã trên sổ giấy trước khi xếp sách lên giá. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-14",
+    "family": "vì–nên",
+    "layout": "cross",
+    "question": "Tác động nào ở hành lang dẫn đến việc dời khung và vị trí treo mới ở đâu?",
+    "evidence": [
+      "Nhóm chuyển khung ảnh khỏi hành lang vì nguồn sáng buổi trưa chiếu trực tiếp lên bề mặt.",
+      "Để cân bằng ánh sáng, nhóm nên treo khung ở vách phía bắc."
+    ],
+    "paragraphs": [
+      "Tài liệu hướng dẫn chuẩn bị triển lãm được đặt tại bàn thao tác cùng với phiếu ghi chép, bản mô tả các bước và danh sách phân ca đã được xác nhận. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Nhóm chuyển khung ảnh khỏi hành lang vì nguồn sáng buổi trưa chiếu trực tiếp lên bề mặt. Để cân bằng ánh sáng, nhóm nên treo khung ở vách phía bắc. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-15",
+    "family": "vì–nên",
+    "layout": "same",
+    "question": "Sự cố truy cập nào dẫn đến việc nhập sự cố qua biểu mẫu dự phòng?",
+    "evidence": [
+      "Vì tài khoản trực ca không truy cập được mạng nội bộ",
+      "nên nhân viên nhập sự cố qua biểu mẫu dự phòng"
+    ],
+    "paragraphs": [
+      "Trước khi làm việc với nội dung ghi nhật ký điện tử, người hướng dẫn giới thiệu bảng ký hiệu của môn học và cách lưu lại các quan sát phát sinh trong buổi thực hành. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Một lượt minh họa được thực hiện trước buổi chính để người mới làm quen với thiết bị và nhận biết các trạng thái được mô tả trong tài liệu. Vì tài khoản trực ca không truy cập được mạng nội bộ, nên nhân viên nhập sự cố qua biểu mẫu dự phòng. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-16",
+    "family": "vì–nên",
+    "layout": "same",
+    "question": "Vì tính chất nào nhóm phải chụp mẫu đá và cần chụp chi tiết gì?",
+    "evidence": [
+      "Vì mẫu đá phân lớp nhanh khi gặp nước",
+      "nên sinh viên chụp ảnh mặt cắt trước khi rửa"
+    ],
+    "paragraphs": [
+      "Buổi hướng dẫn về thực hành địa chất bắt đầu bằng việc kiểm tra danh mục thiết bị cần dùng và ghi tên người chịu trách nhiệm vào sổ theo dõi của nhóm. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Vì mẫu đá phân lớp nhanh khi gặp nước, nên sinh viên chụp ảnh mặt cắt trước khi rửa. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-17",
+    "family": "tuy–nhưng",
+    "layout": "cross",
+    "question": "Giá trị ban đầu so với mức cảnh báo ra sao và phiếu công bố phải lấy số liệu nào?",
+    "evidence": [
+      "Tuy giá trị đo lần đầu thấp hơn mức cảnh báo, nhóm vẫn giữ mẫu để đối chứng.",
+      "Nhưng phiếu công bố phải dùng kết quả trung bình của ba lần đo độc lập."
+    ],
+    "paragraphs": [
+      "Tài liệu hướng dẫn phân tích nước được đặt tại bàn thao tác cùng với phiếu ghi chép, bản mô tả các bước và danh sách phân ca đã được xác nhận. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Tuy giá trị đo lần đầu thấp hơn mức cảnh báo, nhóm vẫn giữ mẫu để đối chứng. Nhưng phiếu công bố phải dùng kết quả trung bình của ba lần đo độc lập. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-18",
+    "family": "tuy–nhưng",
+    "layout": "cross",
+    "question": "Trong ngày kiểm kê, dịch vụ nào vẫn hoạt động và phiếu mượn mới xử lý ở đâu?",
+    "evidence": [
+      "Tuy phòng đọc mở muộn vào ngày kiểm kê, khu trả sách vẫn hoạt động bình thường.",
+      "Nhưng phiếu mượn mới chỉ được xử lý tại quầy tầng hai."
+    ],
+    "paragraphs": [
+      "Trước khi làm việc với nội dung lập lịch thư viện, người hướng dẫn giới thiệu bảng ký hiệu của môn học và cách lưu lại các quan sát phát sinh trong buổi thực hành. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Một lượt minh họa được thực hiện trước buổi chính để người mới làm quen với thiết bị và nhận biết các trạng thái được mô tả trong tài liệu. Tuy phòng đọc mở muộn vào ngày kiểm kê, khu trả sách vẫn hoạt động bình thường. Nhưng phiếu mượn mới chỉ được xử lý tại quầy tầng hai. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-19",
+    "family": "tuy–nhưng",
+    "layout": "cross",
+    "question": "Mẫu hiển thị đầu được dùng vào việc gì và số liệu chính thức lấy từ thiết bị nào?",
+    "evidence": [
+      "Tuy đồng hồ điện tử cho kết quả nhanh, mẫu hiển thị đầu tiên chỉ được ghi để tham khảo.",
+      "Nhưng số liệu nộp chính thức lấy từ bộ cảm biến quang đặt cuối đường chạy."
+    ],
+    "paragraphs": [
+      "Buổi hướng dẫn về đo tốc độ xe mô hình bắt đầu bằng việc kiểm tra danh mục thiết bị cần dùng và ghi tên người chịu trách nhiệm vào sổ theo dõi của nhóm. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Tuy đồng hồ điện tử cho kết quả nhanh, mẫu hiển thị đầu tiên chỉ được ghi để tham khảo. Nhưng số liệu nộp chính thức lấy từ bộ cảm biến quang đặt cuối đường chạy. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-20",
+    "family": "tuy–nhưng",
+    "layout": "cross",
+    "question": "Nhóm vẫn ghi dấu hiệu nào sau khi tưới và chỉ tiêu cuối tuần là gì?",
+    "evidence": [
+      "Tuy cây ở luống số ba phục hồi sau khi tưới, nhóm vẫn đánh dấu tình trạng lá héo.",
+      "Nhưng kết quả cuối tuần sẽ căn cứ vào số lá mới xuất hiện trên mỗi cây."
+    ],
+    "paragraphs": [
+      "Tài liệu hướng dẫn theo dõi vườn thực nghiệm được đặt tại bàn thao tác cùng với phiếu ghi chép, bản mô tả các bước và danh sách phân ca đã được xác nhận. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Tuy cây ở luống số ba phục hồi sau khi tưới, nhóm vẫn đánh dấu tình trạng lá héo. Nhưng kết quả cuối tuần sẽ căn cứ vào số lá mới xuất hiện trên mỗi cây. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-21",
+    "family": "tuy–nhưng",
+    "layout": "cross",
+    "question": "Phòng lưu trữ giữ lại loại bản nào và tệp dùng để in danh mục cần có đặc điểm gì?",
+    "evidence": [
+      "Tuy bản quét màu đã đủ để xem trước bố cục, phòng lưu trữ vẫn giữ bản âm để đối chiếu.",
+      "Nhưng bản dùng để in danh mục phải lấy từ tệp quét lại ở độ phân giải cao."
+    ],
+    "paragraphs": [
+      "Trước khi làm việc với nội dung bảo quản tài liệu ảnh, người hướng dẫn giới thiệu bảng ký hiệu của môn học và cách lưu lại các quan sát phát sinh trong buổi thực hành. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Một lượt minh họa được thực hiện trước buổi chính để người mới làm quen với thiết bị và nhận biết các trạng thái được mô tả trong tài liệu. Tuy bản quét màu đã đủ để xem trước bố cục, phòng lưu trữ vẫn giữ bản âm để đối chiếu. Nhưng bản dùng để in danh mục phải lấy từ tệp quét lại ở độ phân giải cao. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-22",
+    "family": "tuy–nhưng",
+    "layout": "cross",
+    "question": "Giờ nào phải ghi vào sổ và điều kiện để nhóm nhận ca ký là gì?",
+    "evidence": [
+      "Tuy tủ dụng cụ có khóa tự động, sổ trực vẫn yêu cầu ghi giờ bàn giao.",
+      "Nhưng nhóm nhận ca chỉ ký sau khi kiểm đủ đầu đo còn trong hộp."
+    ],
+    "paragraphs": [
+      "Buổi hướng dẫn về bàn giao công cụ bắt đầu bằng việc kiểm tra danh mục thiết bị cần dùng và ghi tên người chịu trách nhiệm vào sổ theo dõi của nhóm. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Tuy tủ dụng cụ có khóa tự động, sổ trực vẫn yêu cầu ghi giờ bàn giao. Nhưng nhóm nhận ca chỉ ký sau khi kiểm đủ đầu đo còn trong hộp. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-23",
+    "family": "tuy–nhưng",
+    "layout": "same",
+    "question": "Thư được nhận qua phương tiện nào và cần đối chiếu gì để cấp mã?",
+    "evidence": [
+      "Tuy thư đăng ký gửi qua điện thoại được hệ thống tiếp nhận",
+      "nhưng mã xác thực chỉ được cấp sau khi đối chiếu địa chỉ thư điện tử"
+    ],
+    "paragraphs": [
+      "Tài liệu hướng dẫn nhận đăng ký hội thảo được đặt tại bàn thao tác cùng với phiếu ghi chép, bản mô tả các bước và danh sách phân ca đã được xác nhận. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Tuy thư đăng ký gửi qua điện thoại được hệ thống tiếp nhận, nhưng mã xác thực chỉ được cấp sau khi đối chiếu địa chỉ thư điện tử. Nhóm ghi lại thời điểm quan sát, họ tên người thực hiện và thông tin về các vật dụng đã dùng trong quá trình xử lý tình huống. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này.",
+      "Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau. Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  },
+  {
+    "id": "lc-24",
+    "family": "tuy–nhưng",
+    "layout": "same",
+    "question": "Biên độ ở mép bàn ra sao và báo cáo lấy giá trị ở đâu?",
+    "evidence": [
+      "Tuy phép đo ở mép bàn có biên độ lớn",
+      "nhưng giá trị báo cáo lấy tại vị trí đặt thiết bị ở giữa bàn"
+    ],
+    "paragraphs": [
+      "Trước khi làm việc với nội dung đo độ rung mặt bàn, người hướng dẫn giới thiệu bảng ký hiệu của môn học và cách lưu lại các quan sát phát sinh trong buổi thực hành. Người ghi chép sử dụng cùng một biểu mẫu cho các lượt kiểm tra, điền thời gian bắt đầu và đánh dấu mọi mục chưa được xử lý. Mỗi thành viên nhắc lại bước mình phụ trách để cả nhóm có thể đối chiếu với kế hoạch chung trước khi bắt đầu công việc. Bảng thông tin tại phòng thực hành ghi rõ nơi lấy vật tư, vị trí cất biểu mẫu và cách liên hệ người trực trong giờ làm việc. Một lượt minh họa được thực hiện trước buổi chính để người mới làm quen với thiết bị và nhận biết các trạng thái được mô tả trong tài liệu. Tuy phép đo ở mép bàn có biên độ lớn, nhưng giá trị báo cáo lấy tại vị trí đặt thiết bị ở giữa bàn. Người hướng dẫn cho cả nhóm kiểm tra lại biểu mẫu và bàn giao vị trí làm việc trước khi chuyển sang nội dung tiếp theo của buổi thực hành. Các phiếu đã hoàn thành được đánh số theo thứ tự nộp và được lưu trong tập hồ sơ của buổi học để tiện đối chiếu sau này. Ở phần tổng kết, mỗi thành viên nêu một điểm cần lưu ý để người phụ trách cập nhật tài liệu cho các lượt làm việc sau.",
+      "Nếu thiếu thông tin về giờ bắt đầu, nhóm kiểm lại sổ trực trước khi nộp nhật ký. Người phụ trách sắp giấy tờ theo từng buổi và ghi số phiên bản ở góc trên của tập hồ sơ."
+    ]
+  }
+]

@@ -100,6 +100,39 @@ Each run writes `rag_comparison.json` and `rag_comparison.csv`, including aggreg
 
 See [experiment instructions](docs/EXPERIMENTS.md) for bootstrap summaries, the development sensitivity study, and the archived pilot experiments.
 
+## Upgraded chunking and context-budget smoke run
+
+The legacy command above keeps MiniLM, regex sentence splitting, whitespace length units, and the historical two-method comparison. For an upgraded run, first derive token thresholds and the matched-length baseline from the title-disjoint **dev** split only. Use a fresh config path because calibration refuses to overwrite existing files:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.calibrate_upgraded_config --encoder intfloat/multilingual-e5-base --device cpu --output evaluation/configs/e5_base_dev_run_01.json
+```
+
+Then run all five chunkers on a small dev slice before any full evaluation. Each run uses one encoder for chunking and retrieval, ranks the full corpus, measures 400/800-token context budgets with the fixed MiniLM budget tokenizer, and writes into a new output directory:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 evaluation/compare_rag.py --chunking-config evaluation/configs/e5_base_dev_run_01.json --methods fixed180 matched paragraph maxmin proposed --smoke-dev --smoke-documents 5 --output-dir evaluation/results/e5_base_smoke_run_01
+```
+
+The encoder choices are `legacy`, `e5-small`, `e5-base`, and `bge-m3`. The upgraded config records the model revision, tokenizer, actual model window, CPU/CUDA device, prefixes, and batch size. The `split` overflow policy indexes each in-window slice as a separate chunk. The `pool` policy encodes every slice and combines the vectors by slice token count, keeping the original chunk in retrieval. Set `--overflow-policy error` to reject overlong input or `truncate` to run an explicitly truncated comparison.
+
+The 400/800 context results use the complete retrieval ranking and stop before the first chunk that would exceed the budget. `--budget-policies` can add separately reported `skip_overflow` or `truncate_last_chunk` sensitivity runs. Budget counting uses the full sequence of retrieved text, including repeated overlap, separators and tokenizer special tokens. The query and prompt instructions are outside that budget.
+
+## Reproduce and verify the 512-token benchmark
+
+The review runner defaults to Multilingual E5-small with a 512-token encoder window, underthesea sentence splitting and model-token chunk sizes. It matches the fixed-size baseline on XQuAD dev by comparing the achieved mean token length. It then evaluates six methods on each XQuAD test view and the Vietnamese MLQA sample, plus an R-on/R-off comparison on the [24 linked-clause cases](data/benchmark/linked_clauses.json).
+
+Download `MLQA_V1.zip` from the [official MLQA project](https://github.com/facebookresearch/MLQA/blob/main/README.md). The runner verifies the SHA-256 of the Vietnamese test file before sampling. MLQA text and questions included in the compressed evidence are derived from the Vietnamese test data by Lewis et al., licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The benchmark derives evidence spans from source answer offsets.
+
+```powershell
+python -m evaluation.review_benchmark --mlqa-zip path/to/MLQA_V1.zip --output-dir evaluation/results/review_local
+python -m evaluation.verify_review_evidence evaluation/results/review_local --output evaluation/results/review_local/verification.json
+```
+
+By default the MLQA view skips the first 300 eligible contexts used in the earlier preview and evaluates the next 1,000. To reproduce the additional held-out slice, pass `--views mlqa --mlqa-skip 1300 --mlqa-contexts 300` and use a separate output directory. Use `--budget-policy skip_overflow` for a separate run that considers lower-ranked chunks after an oversized chunk.
+
+The [full benchmark results](evaluation/results/review_512_20261129), [held-out MLQA results](evaluation/results/review_mlqa_heldout_20261129), and [corrected E5-base smoke results](evaluation/results/upgraded_smoke_e5base_budget_fixed_20261129) use separate directories. The review results include CSV summaries, a gzip JSON with the indexed chunks and selections per question, and the exact protocol and hashes. The verifier reconstructs every selected context from its chunk IDs and recounts the text independently of model inference. The earlier E5-base smoke directories are preserved as historical artifacts. Their 128-token budget counts came from tokenizer truncation.
+
 ## Use the chunker in Python
 
 Run from the repository root:

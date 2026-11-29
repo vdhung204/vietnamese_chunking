@@ -1,0 +1,397 @@
+{
+  "weights": {
+    "with_R": 0.6,
+    "without_R": 0.0
+  },
+  "document_cut_ends": {
+    "Proposed": {
+      "lc-01": [
+        816,
+        1227
+      ],
+      "lc-02": [
+        943,
+        1233
+      ],
+      "lc-03": [
+        671,
+        1488
+      ],
+      "lc-04": [
+        817,
+        1107
+      ],
+      "lc-05": [
+        671,
+        1348
+      ],
+      "lc-06": [
+        670,
+        1374
+      ],
+      "lc-07": [
+        862,
+        1152
+      ],
+      "lc-08": [
+        877,
+        1167
+      ],
+      "lc-09": [
+        666,
+        1479
+      ],
+      "lc-10": [
+        777,
+        1067
+      ],
+      "lc-11": [
+        653,
+        1330
+      ],
+      "lc-12": [
+        803,
+        1353
+      ],
+      "lc-13": [
+        929,
+        1219
+      ],
+      "lc-14": [
+        663,
+        1213
+      ],
+      "lc-15": [
+        674,
+        1453
+      ],
+      "lc-16": [
+        1029
+      ],
+      "lc-17": [
+        660,
+        1337
+      ],
+      "lc-18": [
+        807,
+        1357
+      ],
+      "lc-19": [
+        825,
+        1236
+      ],
+      "lc-20": [
+        676,
+        1226
+      ],
+      "lc-21": [
+        838,
+        1515
+      ],
+      "lc-22": [
+        786,
+        1076
+      ],
+      "lc-23": [
+        648,
+        1325
+      ],
+      "lc-24": [
+        1033,
+        1323
+      ]
+    },
+    "Proposed without R": {
+      "lc-01": [
+        816,
+        1227
+      ],
+      "lc-02": [
+        943,
+        1233
+      ],
+      "lc-03": [
+        671,
+        1488
+      ],
+      "lc-04": [
+        817,
+        1107
+      ],
+      "lc-05": [
+        671,
+        1348
+      ],
+      "lc-06": [
+        670,
+        1374
+      ],
+      "lc-07": [
+        862,
+        1152
+      ],
+      "lc-08": [
+        877,
+        1167
+      ],
+      "lc-09": [
+        666,
+        1479
+      ],
+      "lc-10": [
+        777,
+        1067
+      ],
+      "lc-11": [
+        653,
+        1330
+      ],
+      "lc-12": [
+        803,
+        1353
+      ],
+      "lc-13": [
+        929,
+        1219
+      ],
+      "lc-14": [
+        663,
+        1213
+      ],
+      "lc-15": [
+        674,
+        1453
+      ],
+      "lc-16": [
+        1029
+      ],
+      "lc-17": [
+        660,
+        1337
+      ],
+      "lc-18": [
+        807,
+        1357
+      ],
+      "lc-19": [
+        825,
+        1236
+      ],
+      "lc-20": [
+        676,
+        1226
+      ],
+      "lc-21": [
+        838,
+        1515
+      ],
+      "lc-22": [
+        786,
+        1076
+      ],
+      "lc-23": [
+        648,
+        1325
+      ],
+      "lc-24": [
+        1033,
+        1323
+      ]
+    }
+  },
+  "documents_with_changed_cuts": [],
+  "groups": [
+    {
+      "method": "Proposed",
+      "budget": 400,
+      "group": "all",
+      "questions": 24,
+      "single_chunk_hits": 19,
+      "all_spans_hits": 19
+    },
+    {
+      "method": "Proposed",
+      "budget": 400,
+      "group": "nếu–thì",
+      "questions": 8,
+      "single_chunk_hits": 4,
+      "all_spans_hits": 4
+    },
+    {
+      "method": "Proposed",
+      "budget": 400,
+      "group": "tuy–nhưng",
+      "questions": 8,
+      "single_chunk_hits": 7,
+      "all_spans_hits": 7
+    },
+    {
+      "method": "Proposed",
+      "budget": 400,
+      "group": "vì–nên",
+      "questions": 8,
+      "single_chunk_hits": 8,
+      "all_spans_hits": 8
+    },
+    {
+      "method": "Proposed",
+      "budget": 400,
+      "group": "cross",
+      "questions": 18,
+      "single_chunk_hits": 14,
+      "all_spans_hits": 14
+    },
+    {
+      "method": "Proposed",
+      "budget": 400,
+      "group": "same",
+      "questions": 6,
+      "single_chunk_hits": 5,
+      "all_spans_hits": 5
+    },
+    {
+      "method": "Proposed",
+      "budget": 800,
+      "group": "all",
+      "questions": 24,
+      "single_chunk_hits": 24,
+      "all_spans_hits": 24
+    },
+    {
+      "method": "Proposed",
+      "budget": 800,
+      "group": "nếu–thì",
+      "questions": 8,
+      "single_chunk_hits": 8,
+      "all_spans_hits": 8
+    },
+    {
+      "method": "Proposed",
+      "budget": 800,
+      "group": "tuy–nhưng",
+      "questions": 8,
+      "single_chunk_hits": 8,
+      "all_spans_hits": 8
+    },
+    {
+      "method": "Proposed",
+      "budget": 800,
+      "group": "vì–nên",
+      "questions": 8,
+      "single_chunk_hits": 8,
+      "all_spans_hits": 8
+    },
+    {
+      "method": "Proposed",
+      "budget": 800,
+      "group": "cross",
+      "questions": 18,
+      "single_chunk_hits": 18,
+      "all_spans_hits": 18
+    },
+    {
+      "method": "Proposed",
+      "budget": 800,
+      "group": "same",
+      "questions": 6,
+      "single_chunk_hits": 6,
+      "all_spans_hits": 6
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 400,
+      "group": "all",
+      "questions": 24,
+      "single_chunk_hits": 19,
+      "all_spans_hits": 19
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 400,
+      "group": "nếu–thì",
+      "questions": 8,
+      "single_chunk_hits": 4,
+      "all_spans_hits": 4
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 400,
+      "group": "tuy–nhưng",
+      "questions": 8,
+      "single_chunk_hits": 7,
+      "all_spans_hits": 7
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 400,
+      "group": "vì–nên",
+      "questions": 8,
+      "single_chunk_hits": 8,
+      "all_spans_hits": 8
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 400,
+      "group": "cross",
+      "questions": 18,
+      "single_chunk_hits": 14,
+      "all_spans_hits": 14
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 400,
+      "group": "same",
+      "questions": 6,
+      "single_chunk_hits": 5,
+      "all_spans_hits": 5
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 800,
+      "group": "all",
+      "questions": 24,
+      "single_chunk_hits": 24,
+      "all_spans_hits": 24
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 800,
+      "group": "nếu–thì",
+      "questions": 8,
+      "single_chunk_hits": 8,
+      "all_spans_hits": 8
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 800,
+      "group": "tuy–nhưng",
+      "questions": 8,
+      "single_chunk_hits": 8,
+      "all_spans_hits": 8
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 800,
+      "group": "vì–nên",
+      "questions": 8,
+      "single_chunk_hits": 8,
+      "all_spans_hits": 8
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 800,
+      "group": "cross",
+      "questions": 18,
+      "single_chunk_hits": 18,
+      "all_spans_hits": 18
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 800,
+      "group": "same",
+      "questions": 6,
+      "single_chunk_hits": 6,
+      "all_spans_hits": 6
+    }
+  ]
+}

@@ -47,6 +47,19 @@ class ParameterStudyTests(unittest.TestCase):
         scaled = private_module('boundary_scorer', replace(REFERENCE, semantic_weight=.8, size_weight=.8, risk_weight=1.2)).score_boundaries(boundaries)
         self.assertEqual(scaled, [2 * score for score in original])
 
+    def test_explicit_risk_override_is_local_to_one_configuration(self):
+        from boundary import CandidateBoundary
+        from chunking_config import ChunkingConfig
+
+        scorer = private_module('boundary_scorer', REFERENCE)
+        boundary = CandidateBoundary(1, 180, "Nếu trời mưa.", "Thì lớp nghỉ.", None, None)
+        active = ChunkingConfig(risk_weight=0.6)
+        ablated = replace(active, risk_weight=0.0)
+        self.assertAlmostEqual(scorer.score_boundaries([boundary], ablated)[0]
+                               - scorer.score_boundaries([boundary], active)[0], 0.6)
+        self.assertEqual(scorer.score_boundaries([boundary], active),
+                         scorer.score_boundaries([boundary]))
+
     def test_fixed_overlap_and_cap_do_not_change_core_cut_locations(self):
         text = ' '.join(' '.join([letter] * 39) + f' {letter}.' for letter in 'ABCDEFGH')
         none, _, _ = configured_chunker(replace(REFERENCE, fixed_overlap=0))

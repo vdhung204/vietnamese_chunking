@@ -129,7 +129,10 @@ def private_module(name, weights=None):
     path = ROOT / 'src' / f'{name}.py'
     tree = ast.parse(path.read_text(encoding='utf-8'))
     if weights is not None:
-        expected = ast.parse('SIZE_WEIGHT * size_score + SEMANTIC_WEIGHT * semantic_score - DEPENDENCY_WEIGHT * dependency_score', mode='eval').body
+        expected = ast.parse(
+            'SIZE_WEIGHT * size_score + SEMANTIC_WEIGHT * semantic_score - risk_weight * dependency_score',
+            mode='eval',
+        ).body
         found = 0
         for node in ast.walk(tree):
             if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'final_score' for t in node.targets):

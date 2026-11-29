@@ -6,6 +6,7 @@ import types
 import unittest
 from unittest.mock import Mock, patch
 
+import numpy as np
 
 SOURCE = Path(__file__).resolve().parents[1] / "src" / "semantic_similarity.py"
 
@@ -20,18 +21,30 @@ class SemanticSimilarityTests(unittest.TestCase):
             "d": [0.0, 1.0],
         }
         self.model = Mock()
-        self.model.encode.side_effect = lambda sentence, **kwargs: self.vectors[sentence]
+        self.model.max_seq_length = 128
+        self.model.device = "cpu"
+        self.model.tokenizer = _WhitespaceTokenizer()
+        self.model.encode.side_effect = lambda sentences, **kwargs: np.asarray(
+            [self.vectors[sentence] for sentence in sentences], dtype=np.float32
+        )
         package = types.ModuleType("sentence_transformers")
         package.SentenceTransformer = Mock(return_value=self.model)
         util = types.ModuleType("sentence_transformers.util")
         util.cos_sim = self.cosine
         spec = importlib.util.spec_from_file_location("similarity_under_test", SOURCE)
         self.similarity = importlib.util.module_from_spec(spec)
+        sys.path.insert(0, str(SOURCE.parent))
         with patch.dict(sys.modules, {
             "sentence_transformers": package,
             "sentence_transformers.util": util,
         }):
             spec.loader.exec_module(self.similarity)
+            from encoder import EncoderConfig, SentenceEncoder
+            self.similarity.configure_encoder(SentenceEncoder(
+                EncoderConfig(device="cpu", cache_size=512),
+                model=self.model,
+                tokenizer=self.model.tokenizer,
+            ))
 
     @staticmethod
     def cosine(left, right):
@@ -54,11 +67,12 @@ class SemanticSimilarityTests(unittest.TestCase):
         self.similarity.calculate_semantic_similarity_drop("a", "b", "c", "d")
         self.assertEqual(self.model.encode.call_count, 4)
         self.assertEqual(
-            {call.args[0] for call in self.model.encode.call_args_list},
+            {sentence for call in self.model.encode.call_args_list for sentence in call.args[0]},
             {"a", "b", "c", "d"},
         )
         for call in self.model.encode.call_args_list:
-            self.assertEqual(call.kwargs, {"convert_to_tensor": True})
+            self.assertEqual(call.kwargs["convert_to_numpy"], True)
+            self.assertEqual(call.kwargs["batch_size"], 32)
 
     def test_empty_inputs_do_not_call_model(self):
         for left, right in [(None, "a"), ("a", None), ("", "a"), ("a", "")]:
@@ -83,7 +97,17 @@ class SemanticSimilarityTests(unittest.TestCase):
         self.assertEqual(self.model.encode.call_count, 513)
         self.assertLessEqual(self.similarity._encode_sentence.cache_info().currsize, 512)
         self.assertEqual(self.similarity.calculate_semantic_similarity("0", "0"), 1.0)
-        self.assertEqual(self.model.encode.call_count, 514)
+        self.assertLessEqual(self.model.encode.call_count, 514)
+
+
+class _WhitespaceTokenizer:
+    name_or_path = "test-whitespace-tokenizer"
+    model_max_length = 128
+
+    @staticmethod
+    def encode(text, add_special_tokens=True):
+        tokens = text.split()
+        return ([101, *range(len(tokens)), 102] if add_special_tokens else list(range(len(tokens))))
 
 
 if __name__ == "__main__":

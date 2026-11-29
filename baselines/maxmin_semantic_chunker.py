@@ -14,6 +14,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from sentence_splitter import split_sentences
+from chunking_config import ChunkingConfig
 
 
 def process_sentences(
@@ -63,16 +64,21 @@ to the reference implementation. Similarity state is stored as scalar floats.
     return clusters
 
 
-def maxmin_semantic_chunk(text: str) -> list[str]:
-    """Split text with the project splitter and shared MiniLM model instance."""
-    sentences = split_sentences(text)
+def maxmin_semantic_chunk(
+    text: str, config: ChunkingConfig | None = None, encoder=None
+) -> list[str]:
+    """Split text with the configured splitter and shared experiment encoder."""
+    splitter = config.sentence_splitter if config is not None else "regex"
+    sentences = split_sentences(text, splitter)
     if not sentences:
         return []
 
     # Lazy import avoids initializing the model for empty inputs/helper tests.
-    from semantic_similarity import model
-
-    embeddings = model.encode(
-        sentences, convert_to_numpy=True, show_progress_bar=False
-    )
+    if encoder is None:
+        from semantic_similarity import model
+        embeddings = model.encode(
+            sentences, convert_to_numpy=True, show_progress_bar=False
+        )
+    else:
+        embeddings = encoder.encode_similarities(sentences)
     return [" ".join(cluster) for cluster in process_sentences(sentences, embeddings)]
