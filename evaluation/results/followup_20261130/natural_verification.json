@@ -1,0 +1,79 @@
+{
+  "contexts": [
+    {
+      "method": "Proposed",
+      "budget": 400,
+      "questions": 22,
+      "hits": 21,
+      "hits_past_five": 0,
+      "contexts_with_more_than_five_chunks": 0,
+      "max_context_tokens": 395
+    },
+    {
+      "method": "Proposed",
+      "budget": 400,
+      "questions": 22,
+      "hits": 21,
+      "hits_past_five": 0,
+      "contexts_with_more_than_five_chunks": 0,
+      "max_context_tokens": 395
+    },
+    {
+      "method": "Proposed",
+      "budget": 800,
+      "questions": 22,
+      "hits": 22,
+      "hits_past_five": 0,
+      "contexts_with_more_than_five_chunks": 0,
+      "max_context_tokens": 792
+    },
+    {
+      "method": "Proposed",
+      "budget": 800,
+      "questions": 22,
+      "hits": 22,
+      "hits_past_five": 0,
+      "contexts_with_more_than_five_chunks": 0,
+      "max_context_tokens": 792
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 400,
+      "questions": 22,
+      "hits": 21,
+      "hits_past_five": 0,
+      "contexts_with_more_than_five_chunks": 0,
+      "max_context_tokens": 395
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 400,
+      "questions": 22,
+      "hits": 21,
+      "hits_past_five": 0,
+      "contexts_with_more_than_five_chunks": 0,
+      "max_context_tokens": 395
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 800,
+      "questions": 22,
+      "hits": 22,
+      "hits_past_five": 0,
+      "contexts_with_more_than_five_chunks": 0,
+      "max_context_tokens": 792
+    },
+    {
+      "method": "Proposed without R",
+      "budget": 800,
+      "questions": 22,
+      "hits": 22,
+      "hits_past_five": 0,
+      "contexts_with_more_than_five_chunks": 0,
+      "max_context_tokens": 792
+    }
+  ],
+  "verified_relations": 30,
+  "checked_questions": 22,
+  "docs": 7
+}

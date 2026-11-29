@@ -1,5 +1,6 @@
 # Preserve the bytes used by the recorded SHA-256 checksums.
 /data/benchmark/linked_clauses.json -text
+/data/benchmark/natural_relations/*.json -text
 /evaluation/configs/review_e5_small_underthesea.json -text
 /evaluation/configs/upgraded_e5_base_underthesea.json -text
 /evaluation/results/review_512_20261129/** -text
@@ -7,3 +8,4 @@
 /evaluation/results/upgraded_smoke_e5base_20261129/** -text
 /evaluation/results/upgraded_smoke_e5base_20261129_final/** -text
 /evaluation/results/upgraded_smoke_e5base_budget_fixed_20261129/** -text
+/evaluation/results/followup_20261130/** -text

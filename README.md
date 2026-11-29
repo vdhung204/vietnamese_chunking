@@ -2,7 +2,7 @@
 
 A Vietnamese NLP research project that combines semantic boundary scoring, sentence-linking rules, and adaptive context overlap to prepare documents for retrieval-augmented generation.
 
-The project includes a configurable Streamlit demo, a reusable retrieval pipeline, and a controlled comparison with the Max–Min semantic chunker. On the original-context view of Vietnamese XQuAD, the proposed method reaches **91.85% Evidence Recall@5**, compared with **86.94%** for Max–Min. The comparison also reports the long-document setting, where Max–Min performs better.
+The project includes a configurable Streamlit demo and a retrieval benchmark across Vietnamese XQuAD and MLQA. The 512-token review compares six chunking methods under two context packing policies. Its risk ablation found **identical cut locations on all 24 linked-clause documents and all 7 natural excerpts**. [Review findings and evidence](REVIEW_SUMMARY.md).
 
 **Stack:** Python · Sentence Transformers · PyTorch · NumPy · Streamlit · Ollama
 
@@ -30,7 +30,7 @@ flowchart LR
     B --> C{Chunking strategy}
     C --> D[Semantic scoring and adaptive overlap]
     C --> E[Max–Min baseline]
-    D --> F[Shared MiniLM encoder]
+    D --> F[Shared configurable encoder]
     E --> F
     F --> G[In-memory cosine index]
     Q[Question] --> F
@@ -47,7 +47,7 @@ score = 0.5 × semantic_score + 0.3 × size_score − 0.6 × linking_risk
 
 Current defaults use minimum/target/maximum lengths of **120/180/240 whitespace-separated units**, a raw semantic-drop threshold of **0.30** for optional cuts, and overlap thresholds of **0.30/0.55**. These lengths are distinct from model tokens; the final chunk may exceed the maximum after overlap or when no eligible boundary exists.
 
-The semantic/size ratio was selected within a 54-configuration weight grid, part of a 180-configuration development study. The risk penalty was retained among tied values; the study does not establish every default as optimal. See the [method](docs/METHOD.md) and [parameter evidence](THAM_SO_VA_MINH_CHUNG.md).
+The semantic/size ratio was selected within a 54-configuration weight grid, part of a 180-configuration development study. The risk coefficient was retained among tied values. The penalty only participates when the remaining text exceeds the maximum and the candidate's core length lies within the configured range. [Method](docs/METHOD.md) and [review evidence](docs/EXPERIMENTS.md).
 
 ## Quick start
 
@@ -67,22 +67,20 @@ On macOS/Linux, create the environment with `python3 -m venv .venv` and replace 
 
 ## Benchmark results
 
-Evaluation uses a local retrieval adaptation of **Vietnamese XQuAD**: 1,190 questions from 240 contexts across 48 source titles. A title-disjoint split assigns 233 questions to development and **957 questions from 38 source titles** to evaluation.
+The 30 November follow-up uses the pinned Multilingual E5-small 512-token setup, underthesea and a shared cosine retriever. Vietnamese XQuAD test contains 957 questions across 38 source articles. The paragraph and article views reorganize the same questions and source text. Vietnamese MLQA adds a 1,000-context sample and a separate 300-context slice. The MLQA slices share 81 source article titles.
 
-Both methods use the same multilingual MiniLM encoder and corpus-wide cosine retrieval. The two input views contain the same questions and source content; they are alternative document organizations, rather than independent datasets.
+At an **800-token** context budget with `skip_overflow`, these are the single-chunk evidence hit rates.
 
-| Input view               | Method   | Chunks | Evidence Recall@5 |            MRR@5 |
-| ------------------------ | -------- | -----: | ----------------: | ---------------: |
-| Original contexts        | Max–Min |    583 |            86.94% |           0.7421 |
-| Original contexts        | Proposed |    226 |  **91.85%** | **0.8057** |
-| Same-title concatenation | Max–Min |    556 |  **85.27%** | **0.7259** |
-| Same-title concatenation | Proposed |    191 |            80.67% |           0.6553 |
+| Corpus | Proposed | Highest-scoring baseline |
+|---|---:|---:|
+| XQuAD article | 92.58% | Paragraph 96.55% |
+| XQuAD paragraph | 96.76% | Fixed-size 180 96.87% |
+| MLQA 1,000 contexts | 79.48% | Max–Min capped 79.40% |
+| MLQA 300-context slice | 82.35% | Max–Min capped 84.41% |
 
-The proposed method improves Recall@5 by **4.91 percentage points** on original contexts and trails by **4.60 points** on concatenated documents. Its average top-5 context is approximately **2.17×** and **2.52×** larger, respectively. Results are from the current `0.5/0.3/0.6` configuration.
+On XQuAD article, original Max–Min scores **0.00% at 400 tokens under both policies**. Its shortest indexed chunk costs 575 context tokens. At 800 tokens, continuing past oversized chunks raises its hit rate from 9.09% to 11.29%. In the 1,000-context MLQA sample, Proposed slightly leads under `skip_overflow` at both budgets, with both paired 95% intervals spanning zero. [All methods and both policies](evaluation/results/followup_20261130/budget_sensitivity.csv) · [Paired source-article bootstrap](evaluation/results/followup_20261130/paired_source_bootstrap.csv).
 
-**Scope of the results:** Evidence Recall@5 measures whether one of the top five chunks contains the complete labeled evidence from the correct document. Evidence labels are derived automatically from source answers. This benchmark evaluates retrieval; generated-answer quality has not been scored. The encoder input limit is 128 model tokens, and many proposed chunks exceed it. Earlier test results had already been inspected before the development study, so these runs require confirmation on a new corpus.
-
-Sources: [verified metrics](evaluation/results/scientific_paper_current/metrics_verified.csv), [run protocol](evaluation/results/scientific_paper_current/protocol.json), [token diagnostics](evaluation/results/scientific_paper_current/tokenizer_summary.csv), and [full experiment guide](docs/EXPERIMENTS.md).
+A hit requires one selected chunk to contain the complete labeled evidence from the correct document. The follow-up also measures evidence coverage across multiple selected chunks. This evaluation measures retrieval with source-derived labels. The earlier 128-token MiniLM results remain available for historical comparisons. [Review summary](REVIEW_SUMMARY.md) · [Follow-up protocol](evaluation/results/followup_20261130/main_checked/protocol.json) · [Earlier MiniLM evidence](evaluation/results/scientific_paper_current/metrics_verified.csv).
 
 ## Run the benchmark
 
@@ -114,7 +112,7 @@ Then run all five chunkers on a small dev slice before any full evaluation. Each
 .\.venv\Scripts\python.exe -X utf8 evaluation/compare_rag.py --chunking-config evaluation/configs/e5_base_dev_run_01.json --methods fixed180 matched paragraph maxmin proposed --smoke-dev --smoke-documents 5 --output-dir evaluation/results/e5_base_smoke_run_01
 ```
 
-The encoder choices are `legacy`, `e5-small`, `e5-base`, and `bge-m3`. The upgraded config records the model revision, tokenizer, actual model window, CPU/CUDA device, prefixes, and batch size. The `split` overflow policy indexes each in-window slice as a separate chunk. The `pool` policy encodes every slice and combines the vectors by slice token count, keeping the original chunk in retrieval. Set `--overflow-policy error` to reject overlong input or `truncate` to run an explicitly truncated comparison.
+The encoder choices are `legacy`, `e5-small`, `e5-base`, and `bge-m3`. The upgraded config records the model revision, tokenizer, actual model window, CPU/CUDA device, prefixes, and batch size. **Encoder overflow** counts inputs whose full token length, including role prefix and special tokens, exceeds the model window. **Actual truncation** counts overlong inputs submitted under the explicit `truncate` policy. The `split` policy indexes in-window slices as separate chunks. With `pool`, the encoder encodes every non-overlapping, lossless tokenizer-offset slice with its role prefix. It averages the slice vectors using `max(1, content token count)` as the weight, excluding prefix and special tokens, then L2-normalizes the result when requested. Retrieval keeps one vector and the original full text and source span per chunk. The context budget still charges for the full text.
 
 The 400/800 context results use the complete retrieval ranking and stop before the first chunk that would exceed the budget. `--budget-policies` can add separately reported `skip_overflow` or `truncate_last_chunk` sensitivity runs. Budget counting uses the full sequence of retrieved text, including repeated overlap, separators and tokenizer special tokens. The query and prompt instructions are outside that budget.
 
@@ -129,7 +127,7 @@ python -m evaluation.review_benchmark --mlqa-zip path/to/MLQA_V1.zip --output-di
 python -m evaluation.verify_review_evidence evaluation/results/review_local --output evaluation/results/review_local/verification.json
 ```
 
-By default the MLQA view skips the first 300 eligible contexts used in the earlier preview and evaluates the next 1,000. To reproduce the additional held-out slice, pass `--views mlqa --mlqa-skip 1300 --mlqa-contexts 300` and use a separate output directory. Use `--budget-policy skip_overflow` for a separate run that considers lower-ranked chunks after an oversized chunk.
+By default the MLQA view skips the first 300 eligible contexts used in the earlier preview and evaluates the next 1,000. To reproduce the additional held-out slice, pass `--views mlqa --mlqa-skip 1300 --mlqa-contexts 300 --batch-size 12 --threads 3` and use a separate output directory. Pass `--compare-budget-policies` to evaluate `stop_before_overflow` and `skip_overflow` on the same complete rankings. With `skip_overflow`, the selector continues scanning after a chunk exceeds the remaining budget. [Complete follow-up commands](docs/EXPERIMENTS.md).
 
 The [full benchmark results](evaluation/results/review_512_20261129), [held-out MLQA results](evaluation/results/review_mlqa_heldout_20261129), and [corrected E5-base smoke results](evaluation/results/upgraded_smoke_e5base_budget_fixed_20261129) use separate directories. The review results include CSV summaries, a gzip JSON with the indexed chunks and selections per question, and the exact protocol and hashes. The verifier reconstructs every selected context from its chunk IDs and recounts the text independently of model inference. The archive includes an [earlier smoke run whose saved token counts matched on recount](evaluation/results/upgraded_smoke_e5base_20261129) and [a separate run affected by 128-token truncation](evaluation/results/upgraded_smoke_e5base_20261129_final).
 
@@ -175,21 +173,20 @@ baselines/                   Max–Min and historical LlamaIndex adapters
 gui/                         Per-session chunker configuration
 evaluation/                  Benchmark, metrics, and sensitivity study
 evaluation/results/          Saved results and provenance
-data/benchmark/              Pilot data and Vietnamese XQuAD adaptation
+data/benchmark/              Pilot data, natural relations, and Vietnamese XQuAD
 tests/                       Unit tests
 scripts/                     Dataset, evidence, and manuscript utilities
 docs/                        Method, experiment guide, and archived notes
 streamlit_app.py             Interactive application
-BAO_CAO.md                   Vietnamese scientific manuscript source
-THAM_SO_VA_MINH_CHUNG.md      Detailed parameter evidence
+REVIEW_SUMMARY.md            Follow-up results and evidence for the Word report
 ```
 
 ## Documentation
 
 - [Method and baseline](docs/METHOD.md) — algorithm, active parameters, and implementation details.
 - [Experiments and reproducibility](docs/EXPERIMENTS.md) — datasets, commands, current artifacts, and interpretation.
-- [Scientific manuscript in Vietnamese](BAO_CAO.md) · [Word manuscript](docs/report/Bao_Cao.docx).
-- [Parameter evidence](THAM_SO_VA_MINH_CHUNG.md) — weight search, thresholds, ablations, and limitations.
+- [Word manuscript](docs/report/Bao_Cao.docx) and [follow-up review for the report](REVIEW_SUMMARY.md).
+- [Natural-relation pilot](data/benchmark/natural_relations/README.md) — source attribution, evidence spans, sentence boundaries, and negative pairs.
 - [Dataset documentation](data/benchmark/xquad_vi/README.md) — source, split, schema, and annotation limitations.
 - [Historical experiments](docs/archive/README.md) — earlier baselines and results retained for traceability.
 

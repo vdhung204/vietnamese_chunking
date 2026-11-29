@@ -119,6 +119,9 @@ class ContextBudgetTokenizer:
     def count(self, text: str) -> int:
         return len(self._ids(text, add_special_tokens=True))
 
+    def count_context(self, chunks) -> int:
+        return self.count(_context_text(chunks))
+
 
 def _context_text(chunks):
     return "\n\n".join(chunk['text'] for chunk in chunks)
@@ -150,18 +153,26 @@ def select_context(ranking, budget: int, tokenizer: ContextBudgetTokenizer,
     if policy not in {'stop_before_overflow', 'skip_overflow', 'truncate_last_chunk'}:
         raise ValueError('Unknown context overflow policy')
     selected = []
+    selected_cost = 0
+    count_context = getattr(tokenizer, "count_context", None)
     for candidate in ranking:
         trial = selected + [candidate]
-        if tokenizer.count(_context_text(trial)) <= budget:
+        cost = count_context(trial) if count_context else tokenizer.count(_context_text(trial))
+        if cost <= budget:
             selected = trial
+            selected_cost = cost
             continue
         if policy == 'skip_overflow':
             continue
         if policy == 'truncate_last_chunk':
             selected = _truncate_to_budget(selected, candidate, tokenizer, budget)
+            selected_cost = tokenizer.count(_context_text(selected)) if selected else 0
         break
     context = _context_text(selected)
-    return selected, context, tokenizer.count(context) if selected else 0
+    actual_cost = tokenizer.count(context) if selected else 0
+    if actual_cost != selected_cost:
+        raise ValueError("Trial context count differs from full joined-text tokenization")
+    return selected, context, actual_cost
 
 
 def _evidence_span(question, documents):

@@ -21,6 +21,7 @@ from evaluation.compare_rag import (
     _chunker_list, _git_commit, compare_rag, write_results,
 )
 from evaluation.evaluate_retrieval import ContextBudgetTokenizer
+from evaluation.review_budget_tokenizer import ReviewBudgetTokenizer
 from evaluation.review_datasets import XQUAD, from_mlqa, from_stress, from_xquad, read_json, sha256
 from rag.embedder import SharedEmbedder
 from semantic_chunker import semantic_chunk
@@ -132,7 +133,13 @@ def main():
     parser.add_argument("--threads", type=int, default=5)
     parser.add_argument("--budget-policy", choices=("stop_before_overflow", "skip_overflow"),
                         default="stop_before_overflow")
+    parser.add_argument("--compare-budget-policies", action="store_true",
+                        help="Evaluate stop and skip on the same complete rankings")
+    parser.add_argument("--reference-budget-count", action="store_true",
+                        help="Tokenize every trial as one joined string without the pinned review shortcut")
     args = parser.parse_args()
+    policies = (("stop_before_overflow", "skip_overflow") if args.compare_budget_policies
+                else (args.budget_policy,))
     if len(set(args.views)) != len(args.views):
         parser.error("Each requested view must be unique")
     if "mlqa" in args.views and args.mlqa_zip is None:
@@ -157,7 +164,10 @@ def main():
         parser.error("The review requires an encoder with a window of at least 512 tokens")
     configure_encoder(encoder)
     embedder = SharedEmbedder(encoder=encoder)
-    budget_tokenizer = ContextBudgetTokenizer.from_pretrained(model["model_name"], model["revision"])
+    reference = ContextBudgetTokenizer.from_pretrained(model["model_name"], model["revision"])
+    budget_tokenizer = (reference if args.reference_budget_count else
+                        ReviewBudgetTokenizer(reference.tokenizer, reference.name))
+    use_shortcut = getattr(budget_tokenizer, "additive", False)
 
     print("Matching baseline length on the XQuAD dev split", flush=True)
     dev = read_json(DEV)
@@ -167,7 +177,7 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=False)
     source_files = [
         Path(__file__), ROOT / "evaluation/review_datasets.py", ROOT / "evaluation/compare_rag.py",
-        ROOT / "evaluation/evaluate_retrieval.py",
+        ROOT / "evaluation/evaluate_retrieval.py", ROOT / "evaluation/review_budget_tokenizer.py",
         *(path for path in (ROOT / "src").rglob("*.py")),
         ROOT / "baselines/maxmin_semantic_chunker.py",
     ]
@@ -180,8 +190,14 @@ def main():
         "dependencies": {name: importlib.metadata.version(name) for name in
                          ("underthesea", "sentence-transformers", "transformers", "torch", "numpy", "scikit-learn")},
         "budgets": BUDGETS, "budget_tokenizer": model["model_name"],
-        "budget_tokenizer_revision": model["revision"], "policy": args.budget_policy,
+        "budget_tokenizer_revision": model["revision"], "policy": policies[0], "policies": policies,
         "context_cost": "Untruncated token count of joined selected chunks, including separators and special tokens",
+        "budget_counter": {
+            "additive_shortcut": use_shortcut,
+            "reference_check": "first, middle and last question per method, both budgets and policies"
+                               if use_shortcut else "full joined tokenization for every trial",
+            "tokenizers": importlib.metadata.version("tokenizers"),
+        },
         "views": args.views,
     })
     for view in args.views:
@@ -200,7 +216,8 @@ def main():
         chunkers = _chunker_list(methods, config, encoder, calibration["target"])
         report = compare_rag(
             documents, questions, embedder, chunkers, budget_tokenizer=budget_tokenizer,
-            budgets=BUDGETS, budget_policies=(args.budget_policy,), compact_evidence=True,
+            budgets=BUDGETS, budget_policies=policies, compact_evidence=True,
+            budget_reference=reference if use_shortcut else None,
         )
         for result in report["results"]:
             if result["encoder_overflow_statistics"]["actual_truncation_count"]:
@@ -226,7 +243,7 @@ def main():
         if view == "stress":
             _write_json(output / "ablation.json", _stress_summary(report, questions))
         for row in report["context_budget_results"]:
-            print(f"{view} | {row['method']} | {row['budget']} | "
+            print(f"{view} | {row['method']} | {row['budget']} | {row['policy']} | "
                   f"recall={row['evidence_recall_single_chunk']:.4f} | "
                   f"context={row['mean_actual_context_tokens']:.1f} | after top 5={row['hits_past_five']}",
                   flush=True)

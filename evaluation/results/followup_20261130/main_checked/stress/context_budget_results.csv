@@ -1,0 +1,9 @@
+budget,policy,budget_tokenizer,evidence_recall_single_chunk,complete_evidence_coverage_rate,multi_chunk_evidence_coverage_rate,mean_actual_context_tokens,context_budget_utilization,average_retrieved_chunks,hits_past_five,method
+400,stop_before_overflow,intfloat/multilingual-e5-small,0.7916666666666666,0.7916666666666666,0.0,286.75,0.716875,1.4166666666666667,0,Proposed
+400,skip_overflow,intfloat/multilingual-e5-small,0.7916666666666666,0.7916666666666666,0.0,375.0,0.9375,2.0,0,Proposed
+800,stop_before_overflow,intfloat/multilingual-e5-small,1.0,1.0,0.0,658.7083333333334,0.8233854166666668,3.1666666666666665,0,Proposed
+800,skip_overflow,intfloat/multilingual-e5-small,1.0,1.0,0.0,764.25,0.9553125,3.8333333333333335,0,Proposed
+400,stop_before_overflow,intfloat/multilingual-e5-small,0.7916666666666666,0.7916666666666666,0.0,286.75,0.716875,1.4166666666666667,0,Proposed without R
+400,skip_overflow,intfloat/multilingual-e5-small,0.7916666666666666,0.7916666666666666,0.0,375.0,0.9375,2.0,0,Proposed without R
+800,stop_before_overflow,intfloat/multilingual-e5-small,1.0,1.0,0.0,658.7083333333334,0.8233854166666668,3.1666666666666665,0,Proposed without R
+800,skip_overflow,intfloat/multilingual-e5-small,1.0,1.0,0.0,764.25,0.9553125,3.8333333333333335,0,Proposed without R

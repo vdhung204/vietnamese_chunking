@@ -1,0 +1,7 @@
+method,overflow_mean_token_length,overflow_median_token_length,overflow_p95_token_length,overflow_maximum_token_length,overflow_overflow_count,overflow_overflow_rate,overflow_encoder_max_seq_length,overflow_chunk_overflow_count,overflow_chunk_count,overflow_chunks_changed_by_overflow,overflow_overflow_split_segments,overflow_pooled_passage_chunks,overflow_actual_truncation_count,overflow_overflow_policy
+Proposed,111.52554744525547,75.0,256,369,0,0.0,512,0,237,0,0,0,0,pool
+Max-Min,75.41312056737588,48.0,231,854,2,0.0017730496453900709,512,2,190,0,0,2,0,pool
+Max-Min capped,72.61499148211243,49.0,220,296,0,0.0,512,0,236,0,0,0,0,pool
+Fixed-size 180 + sentence overlap,190.44394618834082,189.0,279,335,0,0.0,512,0,223,0,0,0,0,pool
+Fixed-size matched length,188.63274336283186,189.0,278,295,0,0.0,512,0,226,0,0,0,0,pool
+Paragraph Chunking,213.51052631578946,190.0,384,854,2,0.010526315789473684,512,2,190,0,0,2,0,pool

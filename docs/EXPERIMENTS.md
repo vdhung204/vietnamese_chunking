@@ -1,6 +1,38 @@
 # Thực nghiệm và tái lập
 
-Tài liệu này mô tả pipeline đánh giá hiện tại: **Max–Min so với phương pháp đề xuất**, với trọng số semantic/size/risk **0,5/0,3/0,6**. Chạy mọi lệnh từ thư mục gốc dự án. Ví dụ sử dụng môi trường `.venv` được tạo theo [README](../README.md); có thể thay bằng đường dẫn Python của môi trường đang dùng.
+Review ngày 30/11/2026 dùng benchmark E5-small 512 token và cấu hình đóng băng từ lần chạy ngày 29/11. Các mục sau phần tái lập ghi lại giao thức MiniLM của bản thảo tháng 11 để đối chiếu lịch sử. Chạy các lệnh từ thư mục gốc dự án bằng Python của môi trường dự án. [Kết quả review và bảng dùng cho báo cáo Word](../REVIEW_SUMMARY.md).
+
+## Tái lập review 512 token
+
+Giao thức chính dùng Multilingual E5-small tại revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`, CPU, batch 16, 5 luồng PyTorch, underthesea 9.5.0, và kích thước core min/target/max 129/194/259 encoder token. MLQA held-out dùng batch 12 và 3 luồng như lần chạy ngày 29/11. Target 282 của Fixed-size matched length được tái tạo trên XQuAD dev. Dùng cùng encoder, cosine retriever và ranking toàn corpus cho hai chính sách. Budget 400/800 đếm chuỗi chunk đầy đủ đã ghép bằng hai ký tự xuống dòng, gồm special token và phần overlap lặp lại. Query và hướng dẫn prompt nằm ngoài budget. [Protocol của lần chạy](../evaluation/results/followup_20261130/main_checked/protocol.json).
+
+Môi trường đã xác minh dùng Windows, Python 3.13.5, sentence-transformers 6.1.0, transformers 5.20.1, PyTorch 2.14.1, NumPy 2.5.4 và scikit-learn 1.9.1. Khi model đúng revision đã có trong cache, có thể đặt `HF_HUB_OFFLINE=1` cho lần chạy offline.
+
+- `stop_before_overflow` trả về prefix dừng ở ứng viên đầu tiên vượt ngân sách. `skip_overflow` bỏ qua ứng viên đó và tiếp tục theo ranking. Cả hai giữ chunk nguyên vẹn.
+- **Encoder overflow** là phép đo input đầy đủ vượt 512 token sau khi tính prefix theo vai trò và special token. **Actual truncation** đếm input quá dài gửi vào encoder trong chế độ `truncate`. Số truncation quan sát được của giao thức review là 0.
+- `pool` tách chuỗi quá dài thành các lát liên tiếp, không chồng lấn, theo offset ký tự do tokenizer cung cấp. Mỗi lát được kiểm tra vừa cửa sổ sau khi thêm prefix và special token rồi mới encode. Vector được lấy trung bình với trọng số `max(1, số content token của lát)`, không tính prefix và special token. Encoder chuẩn hóa L2 vector gộp khi yêu cầu. Retriever giữ nguyên văn bản, ID và source span của chunk gốc với một vector gộp. `split` tạo các mục index riêng. Việc gộp giữ toàn bộ văn bản nhưng attention chỉ hoạt động trong từng lát.
+- Shortcut đếm budget chỉ bật với fingerprint backend E5-small và `tokenizers==0.23.3` đã kiểm tra. Hai LF ngăn cách các lát văn bản và bộ tiền xử lý tách theo khoảng trắng trước khi mã hóa từng đơn vị; tổng được cộng đúng một cặp special token cho chuỗi ghép. Các trường hợp có literal special token hoặc chunk kết thúc bằng CR quay về đếm chuỗi ghép. Mỗi context trả ra đều được tokenize lại như một chuỗi. Ba câu cố định theo thứ tự đầu/giữa/cuối ở mỗi phương pháp và góc nhìn được chạy lại bằng bộ đếm tham chiếu cho cả hai budget và cả hai chính sách. Cờ `--reference-budget-count` dùng bộ đếm tham chiếu trên mọi ứng viên.
+- Bootstrap ghép cặp lấy mẫu theo bài nguồn, 5.000 lượt, seed 2026. XQuAD lấy nhóm `article_id`; MLQA lấy tiêu đề bài gốc từ ID câu hỏi trong tệp dữ liệu chính thức. Mỗi lần lấy giữ toàn bộ câu hỏi của bài cho hai phương pháp. Chênh lệch là micro trung bình theo câu hỏi, CI percentile 95%. Bảng ghi mọi baseline, đánh dấu các baseline đạt mức cao nhất theo metric quan sát được và giữ cả trường hợp đồng hạng. Khoảng là mô tả, chưa hiệu chỉnh nhiều so sánh hoặc việc chọn baseline mạnh nhất sau khi quan sát metric.
+
+Tải archive MLQA từ dự án phát hành. Script đối chiếu SHA-256 của tệp test tiếng Việt. Hai lát MLQA tách theo context và dùng chung 81 tiêu đề bài nguồn. Dùng thư mục đầu ra mới. [Nguồn MLQA chính thức](https://github.com/facebookresearch/MLQA/blob/main/README.md).
+
+```powershell
+$run = "evaluation/results/local_followup"
+$mlqa = "path/to/MLQA_V1.zip"
+New-Item -ItemType Directory $run
+python -X utf8 -m evaluation.review_benchmark --views article paragraph stress mlqa --mlqa-zip $mlqa --compare-budget-policies --device cpu --output-dir "$run/main"
+python -X utf8 -m evaluation.review_benchmark --views mlqa --mlqa-zip $mlqa --mlqa-skip 1300 --mlqa-contexts 300 --batch-size 12 --threads 3 --compare-budget-policies --device cpu --output-dir "$run/heldout"
+python -X utf8 -m evaluation.trace_risk_penalty --output "$run/risk_trace.json"
+python -X utf8 -m evaluation.review_natural_relations --output-dir "$run/natural"
+python -X utf8 -m evaluation.summarize_budget_sensitivity --run-dir $run --mlqa-zip $mlqa
+python -X utf8 -m evaluation.verify_review_evidence "$run/main" --output "$run/main_verification.json"
+python -X utf8 -m evaluation.verify_review_evidence "$run/heldout" --output "$run/heldout_verification.json"
+python -X utf8 -m unittest discover -s tests -v
+```
+
+Script tổng hợp kiểm tra lại cấu hình, corpus, toàn bộ chunk, thứ tự top-5 và lựa chọn context `stop_before_overflow` so với archive ngày 29/11. Verifier độc lập đếm lại các context từ ID chunk đã lưu và tính lại hit một-chunk. Thuộc tính R được kiểm tra bằng unit test mock semantic drop riêng, và được đo trên [24 ca tổng hợp](../data/benchmark/linked_clauses.json) cùng [pilot tự nhiên](../data/benchmark/natural_relations/README.md). Các lệnh trên đánh giá retrieval và bảo toàn bằng chứng.
+
+## Giao thức MiniLM của bản thảo tháng 11
 
 ## Dữ liệu
 
@@ -73,7 +105,7 @@ Evidence và chunk được chuẩn hóa Unicode NFC, chữ hoa/thường và kh
 
 `--top-k` phải từ 5 trở lên. Metric vẫn chấm tại mốc 3/5; prompt dùng toàn bộ top-k yêu cầu. Cùng top-k không đồng nghĩa cùng lượng context. Các trường độ dài `words` đếm đơn vị phân cách bằng khoảng trắng, không phải token của mô hình.
 
-## Kết quả của cấu hình triển khai hiện tại
+## Kết quả MiniLM ngày 16/11/2026
 
 Nguồn chính là [thư mục lần chạy ngày 16/11/2026](../evaluation/results/scientific_paper_current), sử dụng cấu hình đã đóng băng trong [protocol](../evaluation/results/scientific_paper_current/protocol.json).
 
@@ -103,7 +135,7 @@ Nhãn evidence được suy ra tự động từ đáp án nguồn và có các 
 
 Nghiên cứu dev gồm 180 cấu hình, trong đó có 54 bộ trọng số. Tỷ lệ semantic/size 0,5/0,3 có Recall@5 trung bình cao nhất trong nhóm trọng số. Các mức penalty ở tỷ lệ này đồng hạng; giữ 0,6 là lựa chọn giữa các mức đồng hạng. Cấu hình được triển khai không phải cấu hình tốt nhất trong toàn bộ 180 lựa chọn.
 
-[Phụ lục tham số](../THAM_SO_VA_MINH_CHUNG.md) mô tả đầy đủ lưới thử, ablation, các ngưỡng và hằng số. [active_configuration.json](../evaluation/results/parameter_study/active_configuration.json) ghi kết quả đối chiếu cấu hình CLI/GUI với artifact đã chọn.
+Giao thức tham số mô tả lưới thử, ablation, các ngưỡng và hằng số. Cấu hình hoạt động ghi kết quả đối chiếu CLI/GUI với artifact đã chọn. [Giao thức khảo sát](../evaluation/results/parameter_study/protocol.json) · [Cấu hình hoạt động](../evaluation/results/parameter_study/active_configuration.json).
 
 Sau khi model đã có trong cache, có thể chạy lại nghiên cứu dev vào thư mục riêng:
 

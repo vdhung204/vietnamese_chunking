@@ -1,0 +1,779 @@
+[
+  {
+    "id": "osi-intro",
+    "document_id": "osi-layers",
+    "source_url": "https://www.voer.edu.vn/m/mo-hinh-osi/d4519686",
+    "layout": "cross_sentence",
+    "label": "positive",
+    "relation": "definition_elaboration",
+    "evidence_spans": [
+      [
+        92,
+        149
+      ],
+      [
+        209,
+        248
+      ]
+    ],
+    "evidence_text": [
+      "Tổ chức tiêu chuẩn thế giới ISO đã phát triển một mô hình",
+      "Mô hình này dựa trên tiếp cận phân tầng"
+    ],
+    "relation_boundary": {
+      "left_end": 208,
+      "right_start": 209
+    },
+    "question": "Đơn vị nào phát triển mô hình và mô hình tổ chức chức năng theo cách nào?"
+  },
+  {
+    "id": "osi-presentation",
+    "document_id": "osi-layers",
+    "source_url": "https://www.voer.edu.vn/m/mo-hinh-osi/d4519686",
+    "layout": "cross_sentence",
+    "label": "positive",
+    "relation": "definition_elaboration",
+    "evidence_spans": [
+      [
+        2193,
+        2271
+      ],
+      [
+        2334,
+        2371
+      ]
+    ],
+    "evidence_text": [
+      "các máy tính có kiểu định dạng dữ liệu khác nhau vẫn có thể trao đổi thông tin",
+      "một kiểu định dạng dữ liệu trung gian"
+    ],
+    "relation_boundary": {
+      "left_end": 2281,
+      "right_start": 2282
+    },
+    "question": "Tầng trình bày giải quyết khác biệt nào và các máy tính thường thống nhất giải pháp gì?"
+  },
+  {
+    "id": "osi-transport",
+    "document_id": "osi-layers",
+    "source_url": "https://www.voer.edu.vn/m/mo-hinh-osi/d4519686",
+    "layout": "same_sentence",
+    "label": "positive",
+    "relation": "condition_consequence",
+    "evidence_spans": [
+      [
+        1738,
+        1767
+      ],
+      [
+        1769,
+        1815
+      ]
+    ],
+    "evidence_text": [
+      "các gói tin có kích thước lớn",
+      "tầng này sẽ phân chia chúng thành các phần nhỏ"
+    ],
+    "relation_boundary": null,
+    "question": "Theo phần về tầng vận chuyển, điều kiện nào dẫn đến việc chia nhỏ gói tin trước khi gửi?"
+  },
+  {
+    "id": "osi-direct",
+    "document_id": "osi-layers",
+    "source_url": "https://www.voer.edu.vn/m/mo-hinh-osi/d4519686",
+    "layout": "same_sentence",
+    "label": "positive",
+    "relation": "concession",
+    "evidence_spans": [
+      [
+        1357,
+        1403
+      ],
+      [
+        1411,
+        1460
+      ]
+    ],
+    "evidence_text": [
+      "có thể truyền từ máy tính này đến máy tính kia",
+      "không có đường truyền vật lý trực tiếp giữa chúng"
+    ],
+    "relation_boundary": null,
+    "question": "Tầng mạng vẫn thực hiện chức năng gì khi hai máy không nối trực tiếp?"
+  },
+  {
+    "id": "osi-incompatibility",
+    "document_id": "osi-interop",
+    "source_url": "https://www.voer.edu.vn/m/mo-hinh-osi/d4519686",
+    "layout": "cross_sentence",
+    "label": "positive",
+    "relation": "cause_consequence",
+    "evidence_spans": [
+      [
+        154,
+        237
+      ],
+      [
+        266,
+        351
+      ]
+    ],
+    "evidence_text": [
+      "Các cách thức này thường được mô tả dưới dạng các chuẩn mạng hay các giao thức mạng",
+      "cùng một chức năng nhưng hai hệ thống mạng khác nhau sẽ không tương tác được với nhau"
+    ],
+    "relation_boundary": {
+      "left_end": 238,
+      "right_start": 239
+    },
+    "question": "Khác biệt được thể hiện thông qua loại đặc tả nào và hệ quả tương tác là gì?"
+  },
+  {
+    "id": "osi-reference",
+    "document_id": "osi-interop",
+    "source_url": "https://www.voer.edu.vn/m/mo-hinh-osi/d4519686",
+    "layout": "same_sentence",
+    "label": "positive",
+    "relation": "definition_elaboration",
+    "evidence_spans": [
+      [
+        0,
+        28
+      ],
+      [
+        90,
+        152
+      ]
+    ],
+    "evidence_text": [
+      "OSI chỉ là mô hình tham khảo",
+      "thực hiện các chức năng ở từng tầng theo những cách thức riêng"
+    ],
+    "relation_boundary": null,
+    "question": "Tài liệu mô tả tính chất tham khảo của OSI và cách các nhà sản xuất triển khai từng tầng ra sao?"
+  },
+  {
+    "id": "econ-panel",
+    "document_id": "econometrics-data",
+    "source_url": "https://www.voer.edu.vn/c/kinh-te-luong/2d2e6a46",
+    "layout": "cross_sentence",
+    "label": "positive",
+    "relation": "definition_elaboration",
+    "evidence_spans": [
+      [
+        561,
+        632
+      ],
+      [
+        719,
+        764
+      ]
+    ],
+    "evidence_text": [
+      "Dữ liệu bảng là sự kết hợp giữa dữ liệu chéo và dữ liệu chuỗi thời gian",
+      "nhiều công ty trong cùng một khoảng thời gian"
+    ],
+    "relation_boundary": {
+      "left_end": 633,
+      "right_start": 634
+    },
+    "question": "Dữ liệu bảng kết hợp những dạng nào và ví dụ minh họa lấy quan sát ra sao?"
+  },
+  {
+    "id": "econ-time",
+    "document_id": "econometrics-data",
+    "source_url": "https://www.voer.edu.vn/c/kinh-te-luong/2d2e6a46",
+    "layout": "cross_sentence",
+    "label": "positive",
+    "relation": "definition_elaboration",
+    "evidence_spans": [
+      [
+        358,
+        411
+      ],
+      [
+        508,
+        558
+      ]
+    ],
+    "evidence_text": [
+      "trên một đơn vị kinh tế cho trước tại nhiều thời điểm",
+      "ở một công ty trong khoảng thời gian 1990 đến 2002"
+    ],
+    "relation_boundary": {
+      "left_end": 412,
+      "right_start": 413
+    },
+    "question": "Dữ liệu chuỗi thời gian được định nghĩa thế nào và ví dụ theo dõi đơn vị nào trong giai đoạn nào?"
+  },
+  {
+    "id": "econ-observe",
+    "document_id": "econometrics-data",
+    "source_url": "https://www.voer.edu.vn/c/kinh-te-luong/2d2e6a46",
+    "layout": "same_sentence",
+    "label": "positive",
+    "relation": "cause_consequence",
+    "evidence_spans": [
+      [
+        1360,
+        1398
+      ],
+      [
+        1462,
+        1514
+      ]
+    ],
+    "evidence_text": [
+      "rất khó bố trí thí nghiệm có kiểm soát",
+      "chỉ có thể quan sát hay điều tra để thu thập dữ liệu"
+    ],
+    "relation_boundary": null,
+    "question": "Vì sao đoạn trích nói nghiên cứu kinh tế và xã hội thường thu thập dữ liệu bằng quan sát hoặc điều tra?"
+  },
+  {
+    "id": "econ-computer",
+    "document_id": "econometrics-data",
+    "source_url": "https://www.voer.edu.vn/c/kinh-te-luong/2d2e6a46",
+    "layout": "same_sentence",
+    "label": "positive",
+    "relation": "cause_consequence",
+    "evidence_spans": [
+      [
+        1602,
+        1638
+      ],
+      [
+        1660,
+        1738
+      ]
+    ],
+    "evidence_text": [
+      "xử lý một khối lượng số liệu rất lớn",
+      "sự trợ giúp của máy vi tính và một chương trình hỗ trợ tính toán kinh tế lượng"
+    ],
+    "relation_boundary": null,
+    "question": "Vì sao giáo trình nêu nhu cầu dùng máy tính và phần mềm?"
+  },
+  {
+    "id": "rights-limits",
+    "document_id": "constitution-rights",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-ii-quyen-con-nguoi-quyen-va-nghia-vu-co-ban-cua-cong-dan-10053009",
+    "layout": "cross_sentence",
+    "label": "positive",
+    "relation": "rule_limitation",
+    "evidence_spans": [
+      [
+        138,
+        208
+      ],
+      [
+        246,
+        317
+      ]
+    ],
+    "evidence_text": [
+      "được công nhận, tôn trọng, bảo vệ, bảo đảm theo Hiến pháp và pháp luật",
+      "chỉ có thể bị hạn chế theo quy định của luật trong trường hợp cần thiết"
+    ],
+    "relation_boundary": {
+      "left_end": 209,
+      "right_start": 214
+    },
+    "question": "Điều 14 ghi nhận quyền theo căn cứ nào và việc hạn chế quyền phải theo điều kiện chung nào?"
+  },
+  {
+    "id": "rights-nationality",
+    "document_id": "constitution-rights",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-ii-quyen-con-nguoi-quyen-va-nghia-vu-co-ban-cua-cong-dan-10053009",
+    "layout": "same_sentence",
+    "label": "positive",
+    "relation": "definition_elaboration",
+    "evidence_spans": [
+      [
+        917,
+        965
+      ],
+      [
+        966,
+        996
+      ]
+    ],
+    "evidence_text": [
+      "Công dân nước Cộng hòa xã hội chủ nghĩa Việt Nam",
+      "là người có quốc tịch Việt Nam"
+    ],
+    "relation_boundary": null,
+    "question": "Khoản 1 Điều 17 dùng tiêu chí nào để xác định công dân Việt Nam?"
+  },
+  {
+    "id": "rights-residence",
+    "document_id": "constitution-protection",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-ii-quyen-con-nguoi-quyen-va-nghia-vu-co-ban-cua-cong-dan-10053009",
+    "layout": "cross_sentence",
+    "label": "positive",
+    "relation": "rule_limitation",
+    "evidence_spans": [
+      [
+        1368,
+        1412
+      ],
+      [
+        1414,
+        1488
+      ]
+    ],
+    "evidence_text": [
+      "Mọi người có quyền bất khả xâm phạm về chỗ ở",
+      "Không ai được tự ý vào chỗ ở của người khác nếu không được người đó đồng ý"
+    ],
+    "relation_boundary": {
+      "left_end": 1413,
+      "right_start": 1414
+    },
+    "question": "Quyền về chỗ ở và yêu cầu đồng ý của người ở được ghép như thế nào trong khoản 2 Điều 22?"
+  },
+  {
+    "id": "rights-movement",
+    "document_id": "constitution-protection",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-ii-quyen-con-nguoi-quyen-va-nghia-vu-co-ban-cua-cong-dan-10053009",
+    "layout": "cross_sentence",
+    "label": "positive",
+    "relation": "rule_limitation",
+    "evidence_spans": [
+      [
+        1593,
+        1640
+      ],
+      [
+        1642,
+        1692
+      ]
+    ],
+    "evidence_text": [
+      "có quyền ra nước ngoài và từ nước ngoài về nước",
+      "Việc thực hiện các quyền này do pháp luật quy định"
+    ],
+    "relation_boundary": {
+      "left_end": 1641,
+      "right_start": 1642
+    },
+    "question": "Điều 23 nêu những quyền đi lại qua biên giới nào và quy định việc thực hiện ở đâu?"
+  },
+  {
+    "id": "rights-arrest",
+    "document_id": "constitution-protection",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-ii-quyen-con-nguoi-quyen-va-nghia-vu-co-ban-cua-cong-dan-10053009",
+    "layout": "same_sentence",
+    "label": "positive",
+    "relation": "rule_limitation",
+    "evidence_spans": [
+      [
+        388,
+        427
+      ],
+      [
+        503,
+        535
+      ]
+    ],
+    "evidence_text": [
+      "Không ai bị bắt nếu không có quyết định",
+      "trừ trường hợp phạm tội quả tang"
+    ],
+    "relation_boundary": null,
+    "question": "Điều 20 nêu yêu cầu chung trước khi bắt và ngoại lệ nào?"
+  },
+  {
+    "id": "rights-privacy",
+    "document_id": "constitution-protection",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-ii-quyen-con-nguoi-quyen-va-nghia-vu-co-ban-cua-cong-dan-10053009",
+    "layout": "same_sentence",
+    "label": "positive",
+    "relation": "rule_limitation",
+    "evidence_spans": [
+      [
+        1172,
+        1222
+      ],
+      [
+        1256,
+        1312
+      ]
+    ],
+    "evidence_text": [
+      "Không ai được bóc mở, kiểm soát, thu giữ trái luật",
+      "các hình thức trao đổi thông tin riêng tư của người khác"
+    ],
+    "relation_boundary": null,
+    "question": "Khoản 2 Điều 21 cấm các hành vi nào với các hình thức trao đổi riêng tư của người khác?"
+  },
+  {
+    "id": "constitution-supremacy",
+    "document_id": "constitution-amendment",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-xi-hieu-luc-cua-hien-phap-va-viec-sua-doi-hien-phap-10052985",
+    "layout": "cross_sentence",
+    "label": "positive",
+    "relation": "rule_consequence",
+    "evidence_spans": [
+      [
+        83,
+        111
+      ],
+      [
+        114,
+        167
+      ]
+    ],
+    "evidence_text": [
+      "có hiệu lực pháp lý cao nhất",
+      "Mọi văn bản pháp luật khác phải phù hợp với Hiến pháp"
+    ],
+    "relation_boundary": {
+      "left_end": 112,
+      "right_start": 114
+    },
+    "question": "Địa vị pháp lý của Hiến pháp dẫn đến yêu cầu nào với các văn bản khác?"
+  },
+  {
+    "id": "constitution-draft",
+    "document_id": "constitution-amendment",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-xi-hieu-luc-cua-hien-phap-va-viec-sua-doi-hien-phap-10052985",
+    "layout": "cross_sentence",
+    "label": "positive",
+    "relation": "rule_elaboration",
+    "evidence_spans": [
+      [
+        749,
+        792
+      ],
+      [
+        878,
+        943
+      ]
+    ],
+    "evidence_text": [
+      "Quốc hội thành lập Ủy ban dự thảo Hiến pháp",
+      "do Quốc hội quyết định theo đề nghị của Uỷ ban thường vụ Quốc hội"
+    ],
+    "relation_boundary": {
+      "left_end": 793,
+      "right_start": 794
+    },
+    "question": "Ai thành lập Ủy ban dự thảo và ai quyết định thành phần, nhiệm vụ theo đề nghị của ai?"
+  },
+  {
+    "id": "constitution-vote",
+    "document_id": "constitution-amendment",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-xi-hieu-luc-cua-hien-phap-va-viec-sua-doi-hien-phap-10052985",
+    "layout": "same_sentence",
+    "label": "positive",
+    "relation": "condition_consequence",
+    "evidence_spans": [
+      [
+        1055,
+        1079
+      ],
+      [
+        1084,
+        1153
+      ]
+    ],
+    "evidence_text": [
+      "Hiến pháp được thông qua",
+      "có ít nhất hai phần ba tổng số đại biểu Quốc hội biểu quyết tán thành"
+    ],
+    "relation_boundary": null,
+    "question": "Theo khoản 4 Điều 120, ngưỡng biểu quyết nào để Hiến pháp được thông qua?"
+  },
+  {
+    "id": "civil-day-end",
+    "document_id": "civil-time",
+    "source_url": "https://vbpl.vn/FileData/TW/Lists/vbpq/Attachments/95942/VanBanGoc_91.2015.QH13.P1.pdf",
+    "layout": "cross_sentence",
+    "label": "positive",
+    "relation": "rule_elaboration",
+    "evidence_spans": [
+      [
+        1144,
+        1221
+      ],
+      [
+        1274,
+        1309
+      ]
+    ],
+    "evidence_text": [
+      "thời hạn kết thúc tại thời điểm kết thúc ngày làm việc tiếp theo ngày nghỉ đó",
+      "vào lúc hai mươi tư giờ của ngày đó"
+    ],
+    "relation_boundary": {
+      "left_end": 1222,
+      "right_start": 1227
+    },
+    "question": "Điều 148 xác định ngày kết thúc nào khi ngày cuối là ngày nghỉ, và mốc giờ kết thúc ngày cuối là mấy giờ?"
+  },
+  {
+    "id": "civil-event-start",
+    "document_id": "civil-time",
+    "source_url": "https://vbpl.vn/FileData/TW/Lists/vbpq/Attachments/95942/VanBanGoc_91.2015.QH13.P1.pdf",
+    "layout": "same_sentence",
+    "label": "positive",
+    "relation": "condition_consequence",
+    "evidence_spans": [
+      [
+        303,
+        336
+      ],
+      [
+        341,
+        402
+      ]
+    ],
+    "evidence_text": [
+      "thời hạn bắt đầu bằng một sự kiện",
+      "ngày xảy ra sự kiện không được tính mà tính từ ngày tiếp theo"
+    ],
+    "relation_boundary": null,
+    "question": "Nếu thời hạn bắt đầu bằng một sự kiện thì Điều 147 tính từ ngày nào?"
+  },
+  {
+    "id": "civil-month-end",
+    "document_id": "civil-time",
+    "source_url": "https://vbpl.vn/FileData/TW/Lists/vbpq/Attachments/95942/VanBanGoc_91.2015.QH13.P1.pdf",
+    "layout": "same_sentence",
+    "label": "positive",
+    "relation": "condition_consequence",
+    "evidence_spans": [
+      [
+        826,
+        877
+      ],
+      [
+        882,
+        931
+      ]
+    ],
+    "evidence_text": [
+      "nếu tháng kết thúc thời hạn không có ngày tương ứng",
+      "thời hạn kết thúc vào ngày cuối cùng của tháng đó"
+    ],
+    "relation_boundary": null,
+    "question": "Điều 148 xử lý thế nào nếu tháng cuối không có ngày tương ứng?"
+  },
+  {
+    "id": "neg-osi-layers",
+    "document_id": "osi-layers",
+    "source_url": "https://www.voer.edu.vn/m/mo-hinh-osi/d4519686",
+    "layout": "cross_sentence",
+    "label": "negative",
+    "relation": "none_of_target_relations",
+    "evidence_spans": [
+      [
+        1015,
+        1043
+      ],
+      [
+        1118,
+        1146
+      ]
+    ],
+    "evidence_text": [
+      "các mức điện thế cho các bit",
+      "truyền tải các khung dữ liệu"
+    ],
+    "relation_boundary": {
+      "left_end": 1050,
+      "right_start": 1052
+    },
+    "negative_reason": "Hai mô tả thuộc hai tầng khác nhau, không cung cấp nguyên nhân, điều kiện hay giải thích trực tiếp cho nhau."
+  },
+  {
+    "id": "neg-osi-image",
+    "document_id": "osi-interop",
+    "source_url": "https://www.voer.edu.vn/m/mo-hinh-osi/d4519686",
+    "layout": "cross_sentence",
+    "label": "negative",
+    "relation": "none_of_target_relations",
+    "evidence_spans": [
+      [
+        291,
+        351
+      ],
+      [
+        353,
+        383
+      ]
+    ],
+    "evidence_text": [
+      "hai hệ thống mạng khác nhau sẽ không tương tác được với nhau",
+      "Hình dưới sẽ so sánh kiến trúc"
+    ],
+    "relation_boundary": {
+      "left_end": 352,
+      "right_start": 353
+    },
+    "negative_reason": "Câu sau giới thiệu hình minh họa về mô hình, không nêu điều kiện hay cơ chế của tính không tương tác."
+  },
+  {
+    "id": "neg-econ-discrete",
+    "document_id": "econometrics-data",
+    "source_url": "https://www.voer.edu.vn/c/kinh-te-luong/2d2e6a46",
+    "layout": "cross_sentence",
+    "label": "negative",
+    "relation": "none_of_target_relations",
+    "evidence_spans": [
+      [
+        904,
+        924
+      ],
+      [
+        926,
+        952
+      ]
+    ],
+    "evidence_text": [
+      "là một biến rời rạc.",
+      "Biến liên tục là biến nhận"
+    ],
+    "relation_boundary": {
+      "left_end": 924,
+      "right_start": 926
+    },
+    "negative_reason": "Hai loại biến được định nghĩa song song, không câu nào giải thích quy tắc áp dụng cho loại còn lại."
+  },
+  {
+    "id": "neg-econ-tools",
+    "document_id": "econometrics-data",
+    "source_url": "https://www.voer.edu.vn/c/kinh-te-luong/2d2e6a46",
+    "layout": "cross_sentence",
+    "label": "negative",
+    "relation": "none_of_target_relations",
+    "evidence_spans": [
+      [
+        1462,
+        1514
+      ],
+      [
+        1652,
+        1687
+      ]
+    ],
+    "evidence_text": [
+      "chỉ có thể quan sát hay điều tra để thu thập dữ liệu",
+      "cần dến sự trợ giúp của máy vi tính"
+    ],
+    "relation_boundary": {
+      "left_end": 1515,
+      "right_start": 1517
+    },
+    "negative_reason": "Kết thúc phần thu thập và mở đầu phần phần mềm, mỗi câu có lý do riêng."
+  },
+  {
+    "id": "neg-rights-nationality",
+    "document_id": "constitution-rights",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-ii-quyen-con-nguoi-quyen-va-nghia-vu-co-ban-cua-cong-dan-10053009",
+    "layout": "cross_sentence",
+    "label": "negative",
+    "relation": "none_of_target_relations",
+    "evidence_spans": [
+      [
+        815,
+        843
+      ],
+      [
+        966,
+        996
+      ]
+    ],
+    "evidence_text": [
+      "Không ai bị phân biệt đối xử",
+      "là người có quốc tịch Việt Nam"
+    ],
+    "relation_boundary": {
+      "left_end": 903,
+      "right_start": 917
+    },
+    "negative_reason": "Nguyên tắc không phân biệt đối xử và định nghĩa công dân thuộc hai điều riêng."
+  },
+  {
+    "id": "neg-rights-home",
+    "document_id": "constitution-protection",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-ii-quyen-con-nguoi-quyen-va-nghia-vu-co-ban-cua-cong-dan-10053009",
+    "layout": "cross_sentence",
+    "label": "negative",
+    "relation": "none_of_target_relations",
+    "evidence_spans": [
+      [
+        1642,
+        1692
+      ],
+      [
+        1707,
+        1742
+      ]
+    ],
+    "evidence_text": [
+      "Việc thực hiện các quyền này do pháp luật quy định",
+      "Mọi người có quyền tự do tín ngưỡng"
+    ],
+    "relation_boundary": {
+      "left_end": 1693,
+      "right_start": 1707
+    },
+    "negative_reason": "Quy định của câu trước nói về đi lại và cư trú, còn câu sau chuyển sang tín ngưỡng."
+  },
+  {
+    "id": "neg-constitution-process",
+    "document_id": "constitution-amendment",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-xi-hieu-luc-cua-hien-phap-va-viec-sua-doi-hien-phap-10052985",
+    "layout": "cross_sentence",
+    "label": "negative",
+    "relation": "none_of_target_relations",
+    "evidence_spans": [
+      [
+        406,
+        442
+      ],
+      [
+        561,
+        610
+      ]
+    ],
+    "evidence_text": [
+      "Cơ chế bảo vệ Hiến pháp do luật định",
+      "có quyền đề nghị làm Hiến pháp, sửa đổi Hiến pháp"
+    ],
+    "relation_boundary": {
+      "left_end": 443,
+      "right_start": 458
+    },
+    "negative_reason": "Câu trước nói về cơ chế bảo vệ, câu sau chuyển sang thẩm quyền đề nghị sửa đổi."
+  },
+  {
+    "id": "neg-civil-duration",
+    "document_id": "civil-time",
+    "source_url": "https://vbpl.vn/FileData/TW/Lists/vbpq/Attachments/95942/VanBanGoc_91.2015.QH13.P1.pdf",
+    "layout": "cross_sentence",
+    "label": "negative",
+    "relation": "none_of_target_relations",
+    "evidence_spans": [
+      [
+        651,
+        684
+      ],
+      [
+        777,
+        811
+      ]
+    ],
+    "evidence_text": [
+      "ngày tương ứng của tuần cuối cùng",
+      "ngày tương ứng của tháng cuối cùng"
+    ],
+    "relation_boundary": {
+      "left_end": 698,
+      "right_start": 703
+    },
+    "negative_reason": "Hai khoản song song cho hai đơn vị thời hạn khác nhau."
+  }
+]

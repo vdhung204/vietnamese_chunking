@@ -6,13 +6,15 @@ The main evaluation uses a local retrieval adaptation of [Vietnamese XQuAD](xqua
 |---|---|---|---|
 | Vietnamese XQuAD dev | Parameter sensitivity study | 233 questions from 10 source titles | `xquad_vi/{paragraph,article}/dev/` |
 | Vietnamese XQuAD test | Reported retrieval results | 957 questions from 38 source titles | `xquad_vi/{paragraph,article}/test/` |
+| Linked clauses | Synthetic R ablation | 24 documents | [linked_clauses.json](linked_clauses.json) |
+| Natural relations | Source-backed sentence-relation pilot | 7 excerpts from 4 works, 22 positive and 8 negative pairs | [natural_relations](natural_relations/README.md) |
 | Original pilot | Development and partial boundary checks | 13 documents and 16 retrieval questions | `data/test_case.json`, `questions.json`, `annotations.json` |
 
 XQuAD contains 240 source contexts and 1,190 questions from 48 source titles in total. The `paragraph` and `article` views share the same content and questions; they are not independent datasets. Development and test sets are disjoint by source title. The dataset documentation covers source attribution, licensing, the split, and automatically derived evidence labels.
 
 ## Current results
 
-The manuscript uses the `0.5/0.3/0.6` configuration and artifacts in [scientific_paper_current](../../evaluation/results/scientific_paper_current). See [verified metrics](../../evaluation/results/scientific_paper_current/metrics_verified.csv) and the [run protocol](../../evaluation/results/scientific_paper_current/protocol.json).
+The latest retrieval review uses the pinned E5-small configuration and compares context packing policies on XQuAD and Vietnamese MLQA. [Follow-up results](../../REVIEW_SUMMARY.md). The earlier MiniLM manuscript uses the `0.5/0.3/0.6` configuration in [scientific_paper_current](../../evaluation/results/scientific_paper_current).
 
 The [30 October results](xquad_vi/RESULTS_2026-10-30.md) belong to the earlier `0.4/0.4/0.6` configuration and are retained as historical evidence.
 

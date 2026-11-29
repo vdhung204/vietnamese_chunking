@@ -22,7 +22,7 @@ F = 0.5 × normalized_semantic_drop + 0.3 × size_score − 0.6 × linking_risk
 
 Semantic drop thô là trung bình cosine ở hai phía trừ cosine qua ranh giới. Chỉ các điểm có đủ bốn câu lân cận mới có drop hợp lệ. Điểm ngữ nghĩa dùng để xếp hạng được chuẩn hóa min–max trong tập ứng viên hợp lệ; trường hợp thiếu ngữ cảnh, không có drop hoặc không có biến thiên được gán 0. Size score có dạng tam giác, đạt đỉnh ở TARGET và được làm tròn hai chữ số thập phân. `linking_risk` nhận 0 hoặc 1 từ luật khớp dấu hiệu liên kết, không phải xác suất hay bộ phân tích cú pháp.
 
-Các mức penalty được thử đồng hạng ở tỷ lệ semantic/size đã chọn. Các độ dài và ngưỡng còn lại là cấu hình tham chiếu được giữ lại; không có bằng chứng rằng mọi giá trị đang dùng đều tối ưu. [Phụ lục tham số](../THAM_SO_VA_MINH_CHUNG.md) giải thích lựa chọn và giới hạn của từng nhóm số.
+Các mức penalty được thử đồng hạng ở tỷ lệ semantic/size đã chọn. Các độ dài và ngưỡng còn lại là cấu hình tham chiếu. Trong review E5-small ngày 30/11, ablation γ = 0 và γ = 0,6 cho cùng vị trí cắt trên 24 tài liệu tổng hợp và 7 đoạn trích tự nhiên. Unit test với semantic drop cố định xác nhận penalty có thể đảo argmax. [Giao thức khảo sát tham số](../evaluation/results/parameter_study/protocol.json) · [Dấu vết và giới hạn thực nghiệm](../REVIEW_SUMMARY.md).
 
 ## Pipeline đề xuất
 

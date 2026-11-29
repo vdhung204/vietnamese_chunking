@@ -1,0 +1,72 @@
+[
+  {
+    "id": "osi-layers",
+    "source_work_id": "voer-osi",
+    "domain": "textbook",
+    "source_url": "https://www.voer.edu.vn/m/mo-hinh-osi/d4519686",
+    "source_locator": "Mở đầu và Tầng 1–6",
+    "source_credit": "Thư viện Học liệu Mở Việt Nam (VOER)",
+    "source_license": "CC BY 3.0 (VOER)",
+    "text": "Để dễ dàng cho việc nối kết và trao đổi thông tin giữa các máy tính với nhau, vào năm 1983, Tổ chức tiêu chuẩn thế giới ISO đã phát triển một mô hình cho phép hai máy tính có thể gởi và nhận dữ liệu cho nhau. Mô hình này dựa trên tiếp cận phân tầng (lớp), với mỗi tầng đảm nhiệm một số các chức năng cơ bản nào đó.\n\nĐể hai máy tính có thể trao đổi thông tin được với nhau cần có rất nhiều vấn đề liên quan. Ví dụ như cần có Card mạng, dây cáp mạng, điện thế tín hiệu trên cáp mạng, cách thức đóng gói dữ liệu, điều khiển lỗi đường truyền vv... Bằng cách phân chia các chức năng này vào những tầng riêng biệt nhau, việc viết các phần mềm để thực hiện chúng trở nên dễ dàng hơn. Mô hình OSI giúp đồng nhất các hệ thống máy tính khác biệt nhau khi chúng trao đổi thông tin. Mô hình này gồm có 7 tầng:\n\nTầng 1: Tầng vật ký (Physical Layer)\n\nĐiều khiển việc truyền tải thật sự các bit trên đường truyền vật lý. Nó định nghĩa các thuộc tính về cơ, điện, qui định các loại đầu nối, ý nghĩa các pin trong đầu nối, qui định các mức điện thế cho các bit 0,1,….\n\nTầng 2: Tầng liên kết dữ liệu (Data-Link Layer)\n\nTầng này đảm bảo truyền tải các khung dữ liệu (Frame) giữa hai máy tính có đường truyền vật lý nối trực tiếp với nhau. Nó cài đặt cơ chế phát hiện và xử lý lỗi dữ liệu nhận.\n\nTầng 3: Tầng mạng (Network Layer)\n\nTầng này đảm bảo các gói tin dữ liệu (Packet) có thể truyền từ máy tính này đến máy tính kia cho dù không có đường truyền vật lý trực tiếp giữa chúng. Nó nhận nhiệm vụ tìm đường đi cho dữ liệu đến các đích khác nhau trong mạng.\n\nTầng 4: Tầng vận chuyển (Transport Layer)\n\nTầng này đảm bảo truyền tải dữ liệu giữa các quá trình. Dữ liệu gởi đi được đảm bảo không có lỗi, theo đúng trình tự, không bị mất mát, trùng lắp. Đối với các gói tin có kích thước lớn, tầng này sẽ phân chia chúng thành các phần nhỏ trước khi gởi đi, cũng như tập hợp lại chúng khi nhận được.\n\nTầng 5: Tầng giao dịch (Session Layer)\n\nTầng này cho phép các ứng dụng thiết lập, sử dụng và xóa các kênh giao tiếp giữa chúng (được gọi là giao dịch). Nó cung cấp cơ chế cho việc nhận biết tên và các chức năng về bảo mật thông tin khi truyền qua mạng.\n\nTầng 6: Tầng trình bày (Presentation Layer)\n\nTầng này đảm bảo các máy tính có kiểu định dạng dữ liệu khác nhau vẫn có thể trao đổi thông tin cho nhau. Thông thường các máy tính sẽ thống nhất với nhau về một kiểu định dạng dữ liệu trung gian để trao đổi thông tin giữa các máy tính. Một dữ liệu cần gởi đi sẽ được tầng trình bày chuyển sang định dạng trung gian trước khi nó được truyền lên mạng. Ngược lại, khi nhận dữ liệu từ mạng, tầng trình bày sẽ chuyển dữ liệu sang định dạng riêng của nó."
+  },
+  {
+    "id": "osi-interop",
+    "source_work_id": "voer-osi",
+    "domain": "textbook",
+    "source_url": "https://www.voer.edu.vn/m/mo-hinh-osi/d4519686",
+    "source_locator": "Đoạn sau sơ đồ truyền dữ liệu và trước Hình 1.2",
+    "source_credit": "Thư viện Học liệu Mở Việt Nam (VOER)",
+    "source_license": "CC BY 3.0 (VOER)",
+    "text": "OSI chỉ là mô hình tham khảo, mỗi nhà sản xuất khi phát minh ra hệ thống mạng của mình sẽ thực hiện các chức năng ở từng tầng theo những cách thức riêng. Các cách thức này thường được mô tả dưới dạng các chuẩn mạng hay các giao thức mạng. Như vậy dẫn đến trường hợp cùng một chức năng nhưng hai hệ thống mạng khác nhau sẽ không tương tác được với nhau. Hình dưới sẽ so sánh kiến trúc của các hệ điều hành mạng thông dụng với mô hình OSI."
+  },
+  {
+    "id": "econometrics-data",
+    "source_work_id": "voer-econometrics",
+    "domain": "textbook",
+    "source_url": "https://www.voer.edu.vn/c/kinh-te-luong/2d2e6a46",
+    "source_locator": "Dữ liệu cho nghiên cứu kinh tế lượng đến đoạn trước Excel",
+    "source_credit": "Thư viện Học liệu Mở Việt Nam (VOER)",
+    "source_license": "CC BY 3.0 (VOER)",
+    "text": "Dữ liệu cho nghiên cứu kinh tế lượng\n\nCó ba dạng dữ liệu kinh tế cơ bản: dữ liệu chéo, dữ liệu chuỗi thời gian và dữ liệu bảng.\n\nDữ liệu chéo bao gồm quan sát cho nhiều đơn vị kinh tế ở một thời điểm cho trước. Các đơn vị kinh tế bao gồm các các nhân, các hộ gia đình, các công ty, các tỉnh thành, các quốc gia…\n\nDữ liệu chuỗi thời gian bao gồm các quan sát trên một đơn vị kinh tế cho trước tại nhiều thời điểm. Ví dụ ta quan sát doanh thu, chi phí quảng cáo, mức lương nhân viên, tốc độ đổi mới công nghệ… ở một công ty trong khoảng thời gian 1990 đến 2002.\n\nDữ liệu bảng là sự kết hợp giữa dữ liệu chéo và dữ liệu chuỗi thời gian. Ví dụ với cùng bộ biến số về công ty như ở ví dụ trên, chúng ta thu thập số liệu của nhiều công ty trong cùng một khoảng thời gian.\n\nBiến rời rạc hay liên tục\n\nBiến rời rạc là một biến có tập hợp các kết quả có thể đếm được.Ví dụ biến Quy mô hộ gia đình ở ví dụ mục 1.2 là một biến rời rạc.\n\nBiến liên tục là biến nhận kết quả một số vô hạn các kết quả. Ví dụ lượng lượng mưa trong một năm ở một địa điểm.\n\nDữ liệu có thể thu thập từ một thí nghiệm có kiểm soát, nói cách khác chúng ta có thể thay đổi một biến số trong điều kiện các biến số khác giữ không đổi. Đây chính là cách bố trí thí nghiệm trong nông học, y khoa và một số ngành khoa học tự nhiên.\n\nĐối với kinh tế học nói riêng và khoa học xã hội nói chung, chúng ta rất khó bố trí thí nghiệm có kiểm soát, và sự thực dường như tất cả mọi thứ đều thay đổi nên chúng ta chỉ có thể quan sát hay điều tra để thu thập dữ liệu.\n\nVai trò của máy vi tính và phầm mềm chuyên dụng\n\nVì kinh tế lượng liên quan đến việc xử lý một khối lượng số liệu rất lớn nên chúng ta cần dến sự trợ giúp của máy vi tính và một chương trình hỗ trợ tính toán kinh tế lượng. Hiện nay có rất nhiều phần mềm chuyên dùng cho kinh tế lượng hoặc hỗ trợ xử lý kinh tế lượng."
+  },
+  {
+    "id": "constitution-rights",
+    "source_work_id": "constitution-2013",
+    "domain": "legislation",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-ii-quyen-con-nguoi-quyen-va-nghia-vu-co-ban-cua-cong-dan-10053009",
+    "source_locator": "Chương II, Điều 14–18",
+    "source_credit": "Quốc hội Việt Nam",
+    "source_license": "Official legislative text",
+    "text": "Điều 14\n\n1. Ở nước Cộng hòa xã hội chủ nghĩa Việt Nam, các quyền con người, quyền công dân về chính trị, dân sự, kinh tế, văn hóa, xã hội được công nhận, tôn trọng, bảo vệ, bảo đảm theo Hiến pháp và pháp luật.\n\n2. Quyền con người, quyền công dân chỉ có thể bị hạn chế theo quy định của luật trong trường hợp cần thiết vì lý do quốc phòng, an ninh quốc gia, trật tự, an toàn xã hội, đạo đức xã hội, sức khỏe của cộng đồng.\n\nĐiều 15\n\n1. Quyền công dân không tách rời nghĩa vụ công dân.\n\n2. Mọi người có nghĩa vụ tôn trọng quyền của người khác.\n\n3. Công dân có trách nhiệm thực hiện nghĩa vụ đối với Nhà nước và xã hội.\n\n4. Việc thực hiện quyền con người, quyền công dân không được xâm phạm lợi ích quốc gia, dân tộc, quyền và lợi ích hợp pháp của người khác.\n\nĐiều 16\n\n1. Mọi người đều bình đẳng trước pháp luật.\n\n2. Không ai bị phân biệt đối xử trong đời sống chính trị, dân sự, kinh tế, văn hóa, xã hội.\n\nĐiều 17\n\n1. Công dân nước Cộng hòa xã hội chủ nghĩa Việt Nam là người có quốc tịch Việt Nam.\n\n2. Công dân Việt Nam không thể bị trục xuất, giao nộp cho nhà nước khác.\n\n3. Công dân Việt Nam ở nước ngoài được Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam bảo hộ.\n\nĐiều 18\n\n1. Người Việt Nam định cư ở nước ngoài là bộ phận không tách rời của cộng đồng dân tộc Việt Nam.\n\n2. Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam khuyến khích và tạo điều kiện để người Việt Nam định cư ở nước ngoài giữ gìn và phát huy bản sắc văn hóa dân tộc Việt Nam, giữ quan hệ gắn bó với gia đình và quê hương, góp phần xây dựng quê hương, đất nước."
+  },
+  {
+    "id": "constitution-protection",
+    "source_work_id": "constitution-2013",
+    "domain": "legislation",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-ii-quyen-con-nguoi-quyen-va-nghia-vu-co-ban-cua-cong-dan-10053009",
+    "source_locator": "Chương II, Điều 19–24",
+    "source_credit": "Quốc hội Việt Nam",
+    "source_license": "Official legislative text",
+    "text": "Điều 19\n\nMọi người có quyền sống. Tính mạng con người được pháp luật bảo hộ. Không ai bị tước đoạt tính mạng trái luật.\n\nĐiều 20\n\n1. Mọi người có quyền bất khả xâm phạm về thân thể, được pháp luật bảo hộ về sức khoẻ, danh dự và nhân phẩm; không bị tra tấn, bạo lực, truy bức, nhục hình hay bất kỳ hình thức đối xử nào khác xâm phạm thân thể, sức khỏe, xúc phạm danh dự, nhân phẩm.\n\n2. Không ai bị bắt nếu không có quyết định của Toà án nhân dân, quyết định hoặc phê chuẩn của Viện kiểm sát nhân dân, trừ trường hợp phạm tội quả tang. Việc bắt, giam , giữ người do luật định.\n\n3. Mọi người có quyền hiến mô, bộ phận cơ thể người và hiến xác theo quy định của luật. Việc thử nghiệm y học, dược học, khoa học hay bất kỳ hình thức thử nghiệm nào khác trên cơ thể người phải có sự đồng ý của người được thử nghiệm.\n\nĐiều 21\n\n1. Mọi người có quyền bất khả xâm phạm về đời sống riêng tư, bí mật cá nhân và bí mật gia đình; có quyền bảo vệ danh dự, uy tín của mình.\n\nThông tin về đời sống riêng tư, bí mật cá nhân, bí mật gia đình được pháp luật bảo đảm an toàn.\n\n2. Mọi người có quyền bí mật thư tín, điện thoại, điện tín và các hình thức trao đổi thông tin riêng tư khác.\n\nKhông ai được bóc mở, kiểm soát, thu giữ trái luật thư tín, điện thoại, điện tín và các hình thức trao đổi thông tin riêng tư của người khác.\n\nĐiều 22\n\n1. Công dân có quyền có nơi ở hợp pháp.\n\n2. Mọi người có quyền bất khả xâm phạm về chỗ ở. Không ai được tự ý vào chỗ ở của người khác nếu không được người đó đồng ý.\n\n3. Việc khám xét chỗ ở do luật định.\n\nĐiều 23\n\nCông dân có quyền tự do đi lại và cư trú ở trong nước, có quyền ra nước ngoài và từ nước ngoài về nước. Việc thực hiện các quyền này do pháp luật quy định.\n\nĐiều 24\n\n1. Mọi người có quyền tự do tín ngưỡng, tôn giáo, theo hoặc không theo một tôn giáo nào. Các tôn giáo bình đẳng trước pháp luật.\n\n2. Nhà nước tôn trọng và bảo hộ quyền tự do tín ngưỡng, tôn giáo.\n\n3. Không ai được xâm phạm tự do tín ngưỡng, tôn giáo hoặc lợi dụng tín ngưỡng, tôn giáo để vi phạm pháp luật."
+  },
+  {
+    "id": "constitution-amendment",
+    "source_work_id": "constitution-2013",
+    "domain": "legislation",
+    "source_url": "https://vanban.chinhphu.vn/hien-phap-nam-2013/chuong-xi-hieu-luc-cua-hien-phap-va-viec-sua-doi-hien-phap-10052985",
+    "source_locator": "Chương XI, Điều 119–120",
+    "source_credit": "Quốc hội Việt Nam",
+    "source_license": "Official legislative text",
+    "text": "Điều 119\n\n1. Hiến pháp là luật cơ bản của nước Cộng hoà xã hội chủ nghĩa Việt Nam, có hiệu lực pháp lý cao nhất.\n\nMọi văn bản pháp luật khác phải phù hợp với Hiến pháp.\n\nMọi hành vi vi phạm Hiến pháp đều bị xử lý.\n\n2. Quốc hội, các cơ quan của Quốc hội, Chủ tịch nước, Chính phủ, Tòa án nhân dân, Viện kiểm sát nhân dân, các cơ quan khác của Nhà nước và toàn thể Nhân dân có trách nhiệm bảo vệ Hiến pháp.\n\nCơ chế bảo vệ Hiến pháp do luật định.\n\nĐiều 120\n\n1. Chủ tịch nước, Ủy ban thường vụ Quốc hội, Chính phủ hoặc ít nhất một phần ba tổng số đại biểu Quốc hội có quyền đề nghị làm Hiến pháp, sửa đổi Hiến pháp. Quốc hội quyết định việc làm Hiến pháp, sửa đổi Hiến pháp khi có ít nhất hai phần ba tổng số đại biểu Quốc hội biểu quyết tán thành.\n\n2. Quốc hội thành lập Ủy ban dự thảo Hiến pháp. Thành phần, số lượng thành viên, nhiệm vụ và quyền hạn của Ủy ban dự thảo Hiến pháp do Quốc hội quyết định theo đề nghị của Uỷ ban thường vụ Quốc hội.\n\n3 . Ủy ban dự thảo Hiến pháp soạn thảo, tổ chức lấy ý kiến Nhân dân và trình Quốc hội dự thảo Hiến pháp.\n\n4. Hiến pháp được thông qua khi có ít nhất hai phần ba tổng số đại biểu Quốc hội biểu quyết tán thành. Việc trưng cầu ý dân về Hiến pháp do Quốc hội quyết định.\n\n5. Thời hạn công bố, thời điểm có hiệu lực của Hiến pháp do Quốc hội quyết định."
+  },
+  {
+    "id": "civil-time",
+    "source_work_id": "civil-code-2015",
+    "domain": "legislation",
+    "source_url": "https://vbpl.vn/FileData/TW/Lists/vbpq/Attachments/95942/VanBanGoc_91.2015.QH13.P1.pdf",
+    "source_locator": "Công báo tr. 44, Điều 147–148",
+    "source_credit": "Quốc hội Việt Nam",
+    "source_license": "Official legislative text",
+    "text": "Điều 147. Thời điểm bắt đầu thời hạn\n\n1. Khi thời hạn được xác định bằng phút, giờ thì thời hạn được bắt đầu từ thời điểm đã xác định.\n\n2. Khi thời hạn được xác định bằng ngày, tuần, tháng, năm thì ngày đầu tiên của thời hạn không được tính mà tính từ ngày tiếp theo liền kề ngày được xác định.\n\n3. Khi thời hạn bắt đầu bằng một sự kiện thì ngày xảy ra sự kiện không được tính mà tính từ ngày tiếp theo liền kề của ngày xảy ra sự kiện đó.\n\nĐiều 148. Kết thúc thời hạn\n\n1. Khi thời hạn tính bằng ngày thì thời hạn kết thúc tại thời điểm kết thúc ngày cuối cùng của thời hạn.\n\n2. Khi thời hạn tính bằng tuần thì thời hạn kết thúc tại thời điểm kết thúc ngày tương ứng của tuần cuối cùng của thời hạn.\n\n3. Khi thời hạn tính bằng tháng thì thời hạn kết thúc tại thời điểm kết thúc ngày tương ứng của tháng cuối cùng của thời hạn; nếu tháng kết thúc thời hạn không có ngày tương ứng thì thời hạn kết thúc vào ngày cuối cùng của tháng đó.\n\n4. Khi thời hạn tính bằng năm thì thời hạn kết thúc tại thời điểm kết thúc ngày, tháng tương ứng của năm cuối cùng của thời hạn.\n\n5. Khi ngày cuối cùng của thời hạn là ngày nghỉ cuối tuần hoặc ngày nghỉ lễ thì thời hạn kết thúc tại thời điểm kết thúc ngày làm việc tiếp theo ngày nghỉ đó.\n\n6. Thời điểm kết thúc ngày cuối cùng của thời hạn vào lúc hai mươi tư giờ của ngày đó."
+  }
+]

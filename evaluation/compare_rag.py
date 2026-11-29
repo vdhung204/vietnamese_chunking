@@ -55,7 +55,7 @@ FIXED_BUDGET_TOKENIZER = LEGACY_MODEL
 def compare_rag(documents, questions, embedder, chunkers, top_k=5, llm=None,
                 *, budget_tokenizer=None, budgets=(400, 800),
                 budget_policies=("stop_before_overflow",), documents_for_offsets=None,
-                compact_evidence=False):
+                compact_evidence=False, budget_reference=None):
     if isinstance(top_k, bool) or not isinstance(top_k, int) or top_k < 5:
         raise ValueError("top_k must be at least 5 to compute Recall@5")
     validate_benchmark(documents, questions)
@@ -64,6 +64,7 @@ def compare_rag(documents, questions, embedder, chunkers, top_k=5, llm=None,
     query_embedding_time = perf_counter() - start
     results = []
     context_results = []
+    reference_indexes = sorted({0, len(questions) // 2, len(questions) - 1}) if budget_reference else []
     for name, chunker in chunkers:
         encoder = getattr(embedder, "encoder", None)
         before_stats = dict(encoder.stats) if encoder is not None else {}
@@ -87,6 +88,15 @@ def compare_rag(documents, questions, embedder, chunkers, top_k=5, llm=None,
                 documents=documents_for_offsets or documents,
                 retain_context=not compact_evidence,
             )
+            if reference_indexes:
+                reference_rows = evaluate_context_budgets(
+                    [questions[i] for i in reference_indexes], [rankings[i] for i in reference_indexes],
+                    pipeline.chunks, budget_reference, budgets=budgets, policies=budget_policies,
+                    documents=documents_for_offsets or documents, retain_context=not compact_evidence,
+                )
+                for reference, evaluated in zip(reference_rows, method_contexts, strict=True):
+                    if reference["details"] != [evaluated["details"][i] for i in reference_indexes]:
+                        raise ValueError(f"Joined context counter differs from reference for {name}")
             for row in method_contexts:
                 row["method"] = name
             context_results.extend(method_contexts)
@@ -174,6 +184,8 @@ def compare_rag(documents, questions, embedder, chunkers, top_k=5, llm=None,
         context_budgets=list(budgets) if budget_tokenizer is not None else [],
         budget_tokenizer=budget_tokenizer.name if budget_tokenizer is not None else None,
         budget_policy=list(budget_policies) if budget_tokenizer is not None else [],
+        **({"budget_reference_question_ids": [questions[i]["id"] for i in reference_indexes]}
+           if reference_indexes else {}),
         llm=asdict(llm.config) if llm is not None else None,
         prompt_template=build_rag_prompt("{question}", []),
     )

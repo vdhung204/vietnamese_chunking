@@ -19,9 +19,11 @@ class ParameterStudyTests(unittest.TestCase):
         fake.calculate_semantic_similarity_drop = lambda a, b, c, d: .4 if 'B.' in b else .1
         self.modules = patch.dict(sys.modules, {'semantic_similarity': fake})
         self.modules.start()
-
-    def tearDown(self):
-        self.modules.stop()
+        self.addCleanup(self.modules.stop)
+        # Private chunkers import these by module name. Reload them under the
+        # fake so this test also works when discovery imported production first.
+        sys.modules['boundary_scorer'] = private_module('boundary_scorer')
+        sys.modules['dynamic_overlap'] = private_module('dynamic_overlap')
 
     def test_default_adapter_reproduces_production_across_length_branches(self):
         production = private_module('semantic_chunker').semantic_chunk
