@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3726.49it/s]
+Preparing matched-length baseline from the XQuAD dev protocol
+Matched target=282 tokens
+Preparing mlqa
+Running mlqa: 300 documents, 340 questions
+mlqa | Proposed | 400 | stop_before_overflow | recall=0.7382 | context=279.2 | after top 5=0
+mlqa | Proposed | 400 | skip_overflow | recall=0.7588 | context=393.2 | after top 5=3
+mlqa | Proposed | 800 | stop_before_overflow | recall=0.7971 | context=681.0 | after top 5=0
+mlqa | Proposed | 800 | skip_overflow | recall=0.8235 | context=793.2 | after top 5=4
+mlqa | Max-Min | 400 | stop_before_overflow | recall=0.5500 | context=134.2 | after top 5=0
+mlqa | Max-Min | 400 | skip_overflow | recall=0.6706 | context=393.3 | after top 5=6
+mlqa | Max-Min | 800 | stop_before_overflow | recall=0.6853 | context=443.7 | after top 5=0
+mlqa | Max-Min | 800 | skip_overflow | recall=0.7588 | context=793.3 | after top 5=6
+mlqa | Max-Min capped | 400 | stop_before_overflow | recall=0.7588 | context=284.8 | after top 5=0
+mlqa | Max-Min capped | 400 | skip_overflow | recall=0.7794 | context=393.6 | after top 5=3
+mlqa | Max-Min capped | 800 | stop_before_overflow | recall=0.8324 | context=690.5 | after top 5=0
+mlqa | Max-Min capped | 800 | skip_overflow | recall=0.8441 | context=794.1 | after top 5=3
+mlqa | Fixed-size 180 + sentence overlap | 400 | stop_before_overflow | recall=0.7588 | context=274.8 | after top 5=0
+mlqa | Fixed-size 180 + sentence overlap | 400 | skip_overflow | recall=0.7824 | context=393.5 | after top 5=4
+mlqa | Fixed-size 180 + sentence overlap | 800 | stop_before_overflow | recall=0.8118 | context=676.5 | after top 5=0
+mlqa | Fixed-size 180 + sentence overlap | 800 | skip_overflow | recall=0.8294 | context=793.0 | after top 5=4
+mlqa | Fixed-size matched length | 400 | stop_before_overflow | recall=0.7529 | context=273.9 | after top 5=0
+mlqa | Fixed-size matched length | 400 | skip_overflow | recall=0.7853 | context=393.5 | after top 5=5
+mlqa | Fixed-size matched length | 800 | stop_before_overflow | recall=0.8118 | context=683.5 | after top 5=0
+mlqa | Fixed-size matched length | 800 | skip_overflow | recall=0.8265 | context=793.4 | after top 5=4
+mlqa | Paragraph Chunking | 400 | stop_before_overflow | recall=0.5441 | context=131.7 | after top 5=0
+mlqa | Paragraph Chunking | 400 | skip_overflow | recall=0.6676 | context=393.2 | after top 5=7
+mlqa | Paragraph Chunking | 800 | stop_before_overflow | recall=0.6824 | context=450.7 | after top 5=0
+mlqa | Paragraph Chunking | 800 | skip_overflow | recall=0.7529 | context=793.7 | after top 5=7
+mlqa | No Semantic Score | 400 | stop_before_overflow | recall=0.7412 | context=276.6 | after top 5=0
+mlqa | No Semantic Score | 400 | skip_overflow | recall=0.7676 | context=393.6 | after top 5=5
+mlqa | No Semantic Score | 800 | stop_before_overflow | recall=0.7971 | context=680.0 | after top 5=0
+mlqa | No Semantic Score | 800 | skip_overflow | recall=0.8088 | context=793.5 | after top 5=3
+mlqa | No Size Score | 400 | stop_before_overflow | recall=0.7412 | context=278.6 | after top 5=0
+mlqa | No Size Score | 400 | skip_overflow | recall=0.7676 | context=393.1 | after top 5=5
+mlqa | No Size Score | 800 | stop_before_overflow | recall=0.7971 | context=679.5 | after top 5=0
+mlqa | No Size Score | 800 | skip_overflow | recall=0.8235 | context=793.2 | after top 5=4
+mlqa | Fixed Overlap 1 | 400 | stop_before_overflow | recall=0.7529 | context=289.4 | after top 5=0
+mlqa | Fixed Overlap 1 | 400 | skip_overflow | recall=0.7882 | context=393.4 | after top 5=3
+mlqa | Fixed Overlap 1 | 800 | stop_before_overflow | recall=0.8147 | context=697.9 | after top 5=0
+mlqa | Fixed Overlap 1 | 800 | skip_overflow | recall=0.8206 | context=793.3 | after top 5=2
+mlqa | Fixed Overlap 2 | 400 | stop_before_overflow | recall=0.7382 | context=279.2 | after top 5=0
+mlqa | Fixed Overlap 2 | 400 | skip_overflow | recall=0.7588 | context=393.2 | after top 5=3
+mlqa | Fixed Overlap 2 | 800 | stop_before_overflow | recall=0.7971 | context=681.0 | after top 5=0
+mlqa | Fixed Overlap 2 | 800 | skip_overflow | recall=0.8235 | context=793.2 | after top 5=4
+mlqa | No Overlap | 400 | stop_before_overflow | recall=0.7794 | context=297.4 | after top 5=0
+mlqa | No Overlap | 400 | skip_overflow | recall=0.7853 | context=393.0 | after top 5=1
+mlqa | No Overlap | 800 | stop_before_overflow | recall=0.8324 | context=705.7 | after top 5=0
+mlqa | No Overlap | 800 | skip_overflow | recall=0.8471 | context=793.4 | after top 5=5

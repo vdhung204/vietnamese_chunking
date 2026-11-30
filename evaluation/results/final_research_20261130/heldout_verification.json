@@ -1,0 +1,417 @@
+{
+  "checks": [
+    "every saved context recounted without tokenizer truncation",
+    "context never exceeds its budget",
+    "single-chunk hits and aggregates recomputed",
+    "full-ranking evidence rank checked for prefix selection",
+    "no truncation during encoding"
+  ],
+  "views": {
+    "mlqa": [
+      {
+        "method": "Proposed",
+        "budget": 400,
+        "questions": 340,
+        "hits": 251,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Proposed",
+        "budget": 400,
+        "questions": 340,
+        "hits": 258,
+        "hits_past_five": 3,
+        "contexts_with_more_than_five_chunks": 6,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Proposed",
+        "budget": 800,
+        "questions": 340,
+        "hits": 271,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 4,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Proposed",
+        "budget": 800,
+        "questions": 340,
+        "hits": 280,
+        "hits_past_five": 4,
+        "contexts_with_more_than_five_chunks": 107,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Max-Min",
+        "budget": 400,
+        "questions": 340,
+        "hits": 187,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 398
+      },
+      {
+        "method": "Max-Min",
+        "budget": 400,
+        "questions": 340,
+        "hits": 228,
+        "hits_past_five": 6,
+        "contexts_with_more_than_five_chunks": 8,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Max-Min",
+        "budget": 800,
+        "questions": 340,
+        "hits": 233,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 796
+      },
+      {
+        "method": "Max-Min",
+        "budget": 800,
+        "questions": 340,
+        "hits": 258,
+        "hits_past_five": 6,
+        "contexts_with_more_than_five_chunks": 62,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 400,
+        "questions": 340,
+        "hits": 258,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 398
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 400,
+        "questions": 340,
+        "hits": 265,
+        "hits_past_five": 3,
+        "contexts_with_more_than_five_chunks": 11,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 800,
+        "questions": 340,
+        "hits": 283,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 6,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Max-Min capped",
+        "budget": 800,
+        "questions": 340,
+        "hits": 287,
+        "hits_past_five": 3,
+        "contexts_with_more_than_five_chunks": 157,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 400,
+        "questions": 340,
+        "hits": 258,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 399
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 400,
+        "questions": 340,
+        "hits": 266,
+        "hits_past_five": 4,
+        "contexts_with_more_than_five_chunks": 4,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 800,
+        "questions": 340,
+        "hits": 276,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 6,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed-size 180 + sentence overlap",
+        "budget": 800,
+        "questions": 340,
+        "hits": 282,
+        "hits_past_five": 4,
+        "contexts_with_more_than_five_chunks": 120,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 400,
+        "questions": 340,
+        "hits": 256,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 399
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 400,
+        "questions": 340,
+        "hits": 267,
+        "hits_past_five": 5,
+        "contexts_with_more_than_five_chunks": 3,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 800,
+        "questions": 340,
+        "hits": 276,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 9,
+        "max_context_tokens": 798
+      },
+      {
+        "method": "Fixed-size matched length",
+        "budget": 800,
+        "questions": 340,
+        "hits": 281,
+        "hits_past_five": 4,
+        "contexts_with_more_than_five_chunks": 131,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 400,
+        "questions": 340,
+        "hits": 185,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 400,
+        "questions": 340,
+        "hits": 227,
+        "hits_past_five": 7,
+        "contexts_with_more_than_five_chunks": 10,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 800,
+        "questions": 340,
+        "hits": 232,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 799
+      },
+      {
+        "method": "Paragraph Chunking",
+        "budget": 800,
+        "questions": 340,
+        "hits": 256,
+        "hits_past_five": 7,
+        "contexts_with_more_than_five_chunks": 55,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "No Semantic Score",
+        "budget": 400,
+        "questions": 340,
+        "hits": 252,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "No Semantic Score",
+        "budget": 400,
+        "questions": 340,
+        "hits": 261,
+        "hits_past_five": 5,
+        "contexts_with_more_than_five_chunks": 4,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "No Semantic Score",
+        "budget": 800,
+        "questions": 340,
+        "hits": 271,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 5,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "No Semantic Score",
+        "budget": 800,
+        "questions": 340,
+        "hits": 275,
+        "hits_past_five": 3,
+        "contexts_with_more_than_five_chunks": 122,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "No Size Score",
+        "budget": 400,
+        "questions": 340,
+        "hits": 252,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "No Size Score",
+        "budget": 400,
+        "questions": 340,
+        "hits": 261,
+        "hits_past_five": 5,
+        "contexts_with_more_than_five_chunks": 7,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "No Size Score",
+        "budget": 800,
+        "questions": 340,
+        "hits": 271,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 4,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "No Size Score",
+        "budget": 800,
+        "questions": 340,
+        "hits": 280,
+        "hits_past_five": 4,
+        "contexts_with_more_than_five_chunks": 97,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed Overlap 1",
+        "budget": 400,
+        "questions": 340,
+        "hits": 256,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed Overlap 1",
+        "budget": 400,
+        "questions": 340,
+        "hits": 268,
+        "hits_past_five": 3,
+        "contexts_with_more_than_five_chunks": 4,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed Overlap 1",
+        "budget": 800,
+        "questions": 340,
+        "hits": 277,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 8,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed Overlap 1",
+        "budget": 800,
+        "questions": 340,
+        "hits": 279,
+        "hits_past_five": 2,
+        "contexts_with_more_than_five_chunks": 136,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed Overlap 2",
+        "budget": 400,
+        "questions": 340,
+        "hits": 251,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed Overlap 2",
+        "budget": 400,
+        "questions": 340,
+        "hits": 258,
+        "hits_past_five": 3,
+        "contexts_with_more_than_five_chunks": 6,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "Fixed Overlap 2",
+        "budget": 800,
+        "questions": 340,
+        "hits": 271,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 4,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "Fixed Overlap 2",
+        "budget": 800,
+        "questions": 340,
+        "hits": 280,
+        "hits_past_five": 4,
+        "contexts_with_more_than_five_chunks": 107,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "No Overlap",
+        "budget": 400,
+        "questions": 340,
+        "hits": 265,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 0,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "No Overlap",
+        "budget": 400,
+        "questions": 340,
+        "hits": 267,
+        "hits_past_five": 1,
+        "contexts_with_more_than_five_chunks": 3,
+        "max_context_tokens": 400
+      },
+      {
+        "method": "No Overlap",
+        "budget": 800,
+        "questions": 340,
+        "hits": 283,
+        "hits_past_five": 0,
+        "contexts_with_more_than_five_chunks": 20,
+        "max_context_tokens": 800
+      },
+      {
+        "method": "No Overlap",
+        "budget": 800,
+        "questions": 340,
+        "hits": 288,
+        "hits_past_five": 5,
+        "contexts_with_more_than_five_chunks": 201,
+        "max_context_tokens": 800
+      }
+    ]
+  },
+  "artifact_sha256": {
+    "mlqa/context_budget_results.csv": "cb10162f0dd183b80db4a328bb4ff5366836150158f56391f22e8925cc52b8de",
+    "mlqa/encoder_overflow_statistics.csv": "4c586f7d0207c2cf9a7ae60bf6faea1bcd4f3c617025d22f28b3936c29d4433d",
+    "mlqa/rag_comparison.csv": "91fe875b725db68d2e059bbf5059b0d8abb2c0abfe7b8dc384db0f9c2bc403fd",
+    "mlqa/rag_comparison.json.gz": "c8358568df6bde8aaa3fcabe93d082bfec4032d39a71f7fea1480a4ec663c85b",
+    "protocol.json": "007a14c7545cf878c17b2802306d7355fb52447b19aaa6134b1ee078018966d4"
+  },
+  "source_differs_from_run": []
+}

@@ -9,3 +9,5 @@
 /evaluation/results/upgraded_smoke_e5base_20261129_final/** -text
 /evaluation/results/upgraded_smoke_e5base_budget_fixed_20261129/** -text
 /evaluation/results/followup_20261130/** -text
+/evaluation/configs/final_e5_small_underthesea.json -text
+/evaluation/results/final_research_20261130/** -text

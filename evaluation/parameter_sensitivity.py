@@ -130,7 +130,7 @@ def private_module(name, weights=None):
     tree = ast.parse(path.read_text(encoding='utf-8'))
     if weights is not None:
         expected = ast.parse(
-            'SIZE_WEIGHT * size_score + SEMANTIC_WEIGHT * semantic_score - risk_weight * dependency_score',
+            'size_weight * size_score + semantic_weight * semantic_score - risk_weight * dependency_score',
             mode='eval',
         ).body
         found = 0

@@ -6,8 +6,8 @@ MIN_TOKENS = 120
 TARGET_TOKENS = 180
 MAX_TOKENS= 240
 
-# Selected by mean dev Recall@5 in the weight grid. Risk penalties tied;
-# retain 0.6. This is the single production scoring configuration.
+# The official benchmark sets risk_weight explicitly; the legacy API keeps
+# the historical default for callers that leave it unspecified.
 SIZE_WEIGHT = 0.3
 SEMANTIC_WEIGHT = 0.5
 DEPENDENCY_WEIGHT = 0.6
@@ -81,10 +81,12 @@ def normalize_semantic_drops(semantic_drops: list[CandidateBoundary]) -> list[fl
 
     return normalized_drops
 
-def score_boundaries(boundaries: list[CandidateBoundary], config=None) -> list[float]:
+def score_boundaries(boundaries: list[CandidateBoundary], config=None, *, scoring_weights=None) -> list[float]:
 
     minimum, _target, maximum = _active_sizes(config)
     risk_weight = DEPENDENCY_WEIGHT if config is None or config.risk_weight is None else config.risk_weight
+    semantic_weight, size_weight = ((SEMANTIC_WEIGHT, SIZE_WEIGHT) if scoring_weights is None
+                                    else scoring_weights)
 
     valid_indices = [
         i
@@ -121,8 +123,8 @@ def score_boundaries(boundaries: list[CandidateBoundary], config=None) -> list[f
         semantic_score = semantic_scores[semantic_index]
 
         final_score = (
-            SIZE_WEIGHT * size_score
-            + SEMANTIC_WEIGHT * semantic_score
+            size_weight * size_score
+            + semantic_weight * semantic_score
             - risk_weight * dependency_score
         )
 

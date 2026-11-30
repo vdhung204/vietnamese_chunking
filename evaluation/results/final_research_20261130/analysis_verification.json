@@ -1,0 +1,72 @@
+{
+  "historical_artifact_checksums": {
+    "evaluation/results/review_512_20261129": 18,
+    "evaluation/results/review_mlqa_heldout_20261129": 5,
+    "evaluation/results/followup_20261130/main_checked": 18,
+    "evaluation/results/followup_20261130/heldout_matched": 5
+  },
+  "views": {
+    "article": {
+      "documents": 38,
+      "questions": 957,
+      "source_articles": 38,
+      "report_sha256": "19c7ef32b38164296a885ac92133d5f3687f6616ba43293ade560cb9ea72eb57",
+      "previous_report_sha256": "133b0278dbc1ad533137cdc2771235104ea41bf3e1640f90d6665a8d517992e3",
+      "reference_count_questions": [
+        "xquad_vi_56beb4343aeaaa14008c925b",
+        "xquad_vi_5726847f708984140094c8ab",
+        "xquad_vi_5737a25ac3c5551400e51f54"
+      ]
+    },
+    "paragraph": {
+      "documents": 190,
+      "questions": 957,
+      "source_articles": 38,
+      "report_sha256": "c81c19f67e8a936e80283d921ce096ee80f956761636196094ebcbd7a89d2e28",
+      "previous_report_sha256": "abe807eeb88e2077809049cfdf6592e59b3273a396ae7a7de6c5d9541973b11b",
+      "reference_count_questions": [
+        "xquad_vi_56beb4343aeaaa14008c925b",
+        "xquad_vi_5726847f708984140094c8ab",
+        "xquad_vi_5737a25ac3c5551400e51f54"
+      ]
+    },
+    "mlqa": {
+      "documents": 1000,
+      "questions": 1160,
+      "source_articles": 805,
+      "report_sha256": "60ad4d7ad2b83eb5ca7dbbf72c25a2e3cbb0a50ddd5e980d5324f7700d95a2b7",
+      "previous_report_sha256": "92737d3fab67358a7f57c1684e5ab310f146f668d7d43c14cfbf8ebb234194fe",
+      "reference_count_questions": [
+        "8c789e197cba229eea9890f5219c8fb24d056f6c",
+        "0fb7112f31b60a83ea5755fc889ee6295fda0912",
+        "82b213d7e4daf34fab25a4bc471debb39a31808b"
+      ]
+    },
+    "mlqa_heldout": {
+      "documents": 300,
+      "questions": 340,
+      "source_articles": 273,
+      "report_sha256": "c8358568df6bde8aaa3fcabe93d082bfec4032d39a71f7fea1480a4ec663c85b",
+      "previous_report_sha256": "6f181678db6872067b2068ef92bce1a88d9d8c04c360a1ae79e859f8b033b3a5",
+      "reference_count_questions": [
+        "78c838c506fda08f4c1b590d2cd77dadfff2a4ff",
+        "0dc65ad2a735ecd5dc3821376ea0a12c1597b729",
+        "8f2b28925b8b8a215f639713ee367ef2b3c3426f"
+      ]
+    }
+  },
+  "illustration": {
+    "document": "econometrics-data",
+    "methods": 5,
+    "chunks": 21,
+    "json_sha256": "c20c2fb38a3e80b7e62e35c6b298455a5f1ea1d95020b03907c677f898676f37"
+  },
+  "bootstrap": {
+    "repetitions": 5000,
+    "seed": 2026,
+    "level": 0.95,
+    "unit": "paired source articles",
+    "resampling": "XQuAD article_id or MLQA original article title, with all questions per cluster",
+    "estimator": "question-micro paired difference, percentile intervals without multiplicity adjustment"
+  }
+}

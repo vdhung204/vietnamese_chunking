@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="458" viewBox="0 0 1240 458" role="img" aria-labelledby="title">
+<title id="title">Đối chiếu biên chunk trên đoạn Kinh Tế Lượng</title>
+<rect width="1240" height="458" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#18324b">
+<text x="24" y="33" font-size="23" font-weight="bold">Biên chunk trên cùng đoạn tiếng Việt</text>
+<rect x="26" y="48" width="20" height="12" fill="#175a82"/>
+<text x="53" y="59" font-size="14">Phần core</text>
+<rect x="166" y="48" width="20" height="12" fill="#e8a641"/>
+<text x="193" y="59" font-size="14">Phần overlap của chunk tiếp theo</text>
+<text x="481" y="59" font-size="14">Nhãn trên thanh là độ dài chunk đầy đủ (token)</text>
+<line x1="300.00" x2="300.00" y1="90" y2="430" stroke="#dbe3eb"/>
+<text x="300.00" y="83" font-size="12" text-anchor="middle">0</text>
+<line x1="524.88" x2="524.88" y1="90" y2="430" stroke="#dbe3eb"/>
+<text x="524.88" y="83" font-size="12" text-anchor="middle">458</text>
+<line x1="749.75" x2="749.75" y1="90" y2="430" stroke="#dbe3eb"/>
+<text x="749.75" y="83" font-size="12" text-anchor="middle">916</text>
+<line x1="974.63" x2="974.63" y1="90" y2="430" stroke="#dbe3eb"/>
+<text x="974.63" y="83" font-size="12" text-anchor="middle">1374</text>
+<line x1="1200.00" x2="1200.00" y1="90" y2="430" stroke="#dbe3eb"/>
+<text x="1200.00" y="83" font-size="12" text-anchor="middle">1833</text>
+<text x="24" y="125" font-size="15">Proposed</text>
+<rect x="300.00" y="105" width="274.47" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="437.23" y="124" font-size="13" text-anchor="middle" fill="#ffffff">146</text>
+<rect x="574.47" y="105" width="469.39" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<rect x="403.60" y="136" width="170.87" height="7" fill="#e8a641"/>
+<text x="809.17" y="124" font-size="13" text-anchor="middle" fill="#ffffff">337</text>
+<rect x="1043.86" y="105" width="156.14" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<rect x="887.23" y="136" width="156.63" height="7" fill="#e8a641"/>
+<text x="1121.93" y="124" font-size="13" text-anchor="middle" fill="#ffffff">156</text>
+<text x="24" y="189" font-size="15">Fixed-size 180 + sentence overlap</text>
+<rect x="300.00" y="169" width="510.15" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="555.07" y="188" font-size="13" text-anchor="middle" fill="#ffffff">278</text>
+<rect x="810.15" y="169" width="389.85" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<rect x="785.11" y="200" width="25.04" height="7" fill="#e8a641"/>
+<text x="1005.07" y="188" font-size="13" text-anchor="middle" fill="#ffffff">207</text>
+<text x="24" y="253" font-size="15">Max-Min</text>
+<rect x="300.00" y="233" width="900.00" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="750.00" y="252" font-size="13" text-anchor="middle" fill="#ffffff">472</text>
+<text x="24" y="317" font-size="15">Paragraph Chunking</text>
+<rect x="300.00" y="297" width="17.68" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<rect x="318.66" y="297" width="43.70" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<rect x="363.34" y="297" width="89.36" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="408.02" y="316" font-size="13" text-anchor="middle" fill="#ffffff">51</text>
+<rect x="453.68" y="297" width="120.79" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="514.08" y="316" font-size="13" text-anchor="middle" fill="#ffffff">60</text>
+<rect x="575.45" y="297" width="100.16" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="625.53" y="316" font-size="13" text-anchor="middle" fill="#ffffff">54</text>
+<rect x="676.60" y="297" width="12.27" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<rect x="689.85" y="297" width="63.83" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="721.77" y="316" font-size="13" text-anchor="middle" fill="#ffffff">41</text>
+<rect x="754.66" y="297" width="55.48" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="782.41" y="316" font-size="13" text-anchor="middle" fill="#ffffff">30</text>
+<rect x="811.13" y="297" width="121.77" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="872.01" y="316" font-size="13" text-anchor="middle" fill="#ffffff">61</text>
+<rect x="933.88" y="297" width="109.98" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="988.87" y="316" font-size="13" text-anchor="middle" fill="#ffffff">56</text>
+<rect x="1044.84" y="297" width="23.08" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<rect x="1068.90" y="297" width="131.10" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="1134.45" y="316" font-size="13" text-anchor="middle" fill="#ffffff">64</text>
+<text x="24" y="381" font-size="15">Proposed with Fixed Overlap 1</text>
+<rect x="300.00" y="361" width="274.47" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<text x="437.23" y="380" font-size="13" text-anchor="middle" fill="#ffffff">146</text>
+<rect x="574.47" y="361" width="469.39" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<rect x="502.78" y="392" width="71.69" height="7" fill="#e8a641"/>
+<text x="809.17" y="380" font-size="13" text-anchor="middle" fill="#ffffff">285</text>
+<rect x="1043.86" y="361" width="156.14" height="28" fill="#175a82" stroke="#ffffff" stroke-width="1"/>
+<rect x="933.88" y="392" width="109.98" height="7" fill="#e8a641"/>
+<text x="1121.93" y="380" font-size="13" text-anchor="middle" fill="#ffffff">133</text>
+<text x="1200" y="441" text-anchor="end" font-size="13">Vị trí ký tự trong đoạn nguồn</text>
+</g></svg>

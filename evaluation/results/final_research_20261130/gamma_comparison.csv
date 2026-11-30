@@ -1,0 +1,5 @@
+view,documents,documents_with_changed_proposed_core_ends,documents_with_changed_proposed_chunk_texts,recall_at_5_gamma_0_6,recall_at_5_gamma_0,recall_at_5_delta_gamma_0_minus_0_6,recall_at_5_ci95_low,recall_at_5_ci95_high
+article,38,1,1,0.9613375130616509,0.9623824451410659,0.0010449320794148381,0.0,0.002924047924689772
+paragraph,190,3,3,0.9770114942528736,0.9770114942528736,0.0,0.0,0.0
+mlqa,1000,5,5,0.8077586206896552,0.8077586206896552,0.0,0.0,0.0
+mlqa_heldout,300,0,0,0.8323529411764706,0.8323529411764706,0.0,0.0,0.0

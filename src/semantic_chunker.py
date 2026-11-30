@@ -28,11 +28,15 @@ def _length_counter(settings: ChunkingConfig, encoder=None):
 
 
 def select_best_boundary(
-    candidates: list[CandidateBoundary], config: ChunkingConfig | None = None
+    candidates: list[CandidateBoundary], config: ChunkingConfig | None = None,
+    *, scoring_weights: tuple[float, float] | None = None,
 ) -> CandidateBoundary | None:
     if not candidates:
         return None
-    scores = score_boundaries(candidates) if config is None else score_boundaries(candidates, config)
+    if scoring_weights is not None:
+        scores = score_boundaries(candidates, config, scoring_weights=scoring_weights)
+    else:
+        scores = score_boundaries(candidates) if config is None else score_boundaries(candidates, config)
     best_score = max(scores)
     if best_score == float("-inf"):
         return None
@@ -67,6 +71,8 @@ def create_first_chunk(
     text: str,
     config: ChunkingConfig | None = None,
     encoder=None,
+    *,
+    scoring_weights: tuple[float, float] | None = None,
 ) -> tuple[str, str]:
     explicit_config = config
     settings = _settings(config)
@@ -94,7 +100,7 @@ def create_first_chunk(
             return " ".join(left), " ".join(right)
         return joined, ""
 
-    best_boundary = select_best_boundary(boundaries, explicit_config)
+    best_boundary = select_best_boundary(boundaries, explicit_config, scoring_weights=scoring_weights)
     if best_boundary is None:
         # Explicit legacy fallback: keep remaining source together. The shared
         # encoder's overflow policy checks this before any embedding call.
@@ -103,7 +109,15 @@ def create_first_chunk(
     return " ".join(left), " ".join(right)
 
 
-def semantic_chunk(text: str, config: ChunkingConfig | None = None, encoder=None) -> list[str]:
+def semantic_chunk(
+    text: str, config: ChunkingConfig | None = None, encoder=None, *,
+    scoring_weights: tuple[float, float] | None = None, fixed_overlap: int | None = None,
+) -> list[str]:
+    """Chunk using the normal policy or explicit single-component ablation settings.
+
+    Scoring weights, in semantic/size order, affect only the weighted branch.
+    An explicit fixed overlap replaces the dynamic rule, with zero disabling it.
+    """
     if not isinstance(text, str):
         raise TypeError("text must be a string")
     settings = _settings(config)
@@ -112,7 +126,9 @@ def semantic_chunk(text: str, config: ChunkingConfig | None = None, encoder=None
     pending_overlap = []
 
     while remaining_text:
-        chunk, new_remaining_text = create_first_chunk(remaining_text, config, encoder)
+        chunk, new_remaining_text = create_first_chunk(
+            remaining_text, config, encoder, scoring_weights=scoring_weights
+        )
         if not chunk:
             break
         chunk_sentences = split_sentences(chunk, settings.sentence_splitter)
@@ -120,7 +136,10 @@ def semantic_chunk(text: str, config: ChunkingConfig | None = None, encoder=None
         output_chunk = " ".join(pending_overlap + chunk_sentences)
         if output_chunk.strip():
             chunks.append(output_chunk)
-        pending_overlap = get_overlap_sentences(chunk_sentences, remaining_sentences)
+        if fixed_overlap is None:
+            pending_overlap = get_overlap_sentences(chunk_sentences, remaining_sentences)
+        else:
+            pending_overlap = chunk_sentences[-fixed_overlap:] if fixed_overlap and remaining_sentences else []
         if new_remaining_text == remaining_text:
             raise RuntimeError("Chunker made no progress; refusing an infinite loop")
         remaining_text = new_remaining_text

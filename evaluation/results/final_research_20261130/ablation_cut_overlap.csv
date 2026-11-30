@@ -1,0 +1,25 @@
+view,method,documents_with_changed_core_ends_vs_proposed,documents_with_changed_chunk_texts_vs_proposed,subsequent_chunks,overlap_0_sentences,overlap_1_sentence,overlap_2_sentences,overlap_more_than_2_retokenized_sentences,mean_overlap_content_tokens_per_chunk
+article,Proposed,0,0,176,0,1,175,0,75.4392523364486
+article,No Semantic Score,34,34,171,0,1,170,0,73.98564593301435
+article,No Size Score,20,20,176,0,2,174,0,74.33177570093459
+article,Fixed Overlap 1,0,38,176,0,176,0,0,37.691588785046726
+article,Fixed Overlap 2,0,0,176,0,1,175,0,75.4392523364486
+article,No Overlap,0,38,176,176,0,0,0,0.0
+paragraph,Proposed,0,0,47,0,0,47,0,20.434599156118143
+paragraph,No Semantic Score,19,19,47,0,0,47,0,20.569620253164558
+paragraph,No Size Score,5,5,47,0,0,47,0,20.421940928270043
+paragraph,Fixed Overlap 1,0,41,47,0,47,0,0,10.367088607594937
+paragraph,Fixed Overlap 2,0,0,47,0,0,47,0,20.434599156118143
+paragraph,No Overlap,0,41,47,47,0,0,0,0.0
+mlqa,Proposed,0,0,549,0,2,547,0,27.84118786313751
+mlqa,No Semantic Score,221,221,559,0,2,557,0,28.450288646568314
+mlqa,No Size Score,62,62,545,0,3,542,0,27.676375404530745
+mlqa,Fixed Overlap 1,0,311,549,0,549,0,0,14.080697224015493
+mlqa,Fixed Overlap 2,0,0,549,0,2,547,0,27.84118786313751
+mlqa,No Overlap,0,311,549,549,0,0,0,0.0
+mlqa_heldout,Proposed,0,0,156,0,0,156,0,28.56140350877193
+mlqa_heldout,No Semantic Score,59,59,159,0,0,159,0,28.66230936819172
+mlqa_heldout,No Size Score,19,19,155,0,0,155,0,28.24175824175824
+mlqa_heldout,Fixed Overlap 1,0,96,156,0,156,0,0,13.87280701754386
+mlqa_heldout,Fixed Overlap 2,0,0,156,0,0,156,0,28.56140350877193
+mlqa_heldout,No Overlap,0,96,156,156,0,0,0,0.0

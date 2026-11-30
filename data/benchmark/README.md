@@ -14,7 +14,7 @@ XQuAD contains 240 source contexts and 1,190 questions from 48 source titles in 
 
 ## Current results
 
-The latest retrieval review uses the pinned E5-small configuration and compares context packing policies on XQuAD and Vietnamese MLQA. [Follow-up results](../../REVIEW_SUMMARY.md). The earlier MiniLM manuscript uses the `0.5/0.3/0.6` configuration in [scientific_paper_current](../../evaluation/results/scientific_paper_current).
+The final experiment reruns XQuAD and Vietnamese MLQA with the pinned E5-small configuration and zero Risk Penalty. It uses both context packing policies and five component ablations. [Final research results](../../FINAL_RESEARCH_SUMMARY.md). The earlier E5-small risk analysis and MiniLM manuscript are preserved. [Risk review](../../REVIEW_SUMMARY.md) · [MiniLM evidence](../../evaluation/results/scientific_paper_current).
 
 The [30 October results](xquad_vi/RESULTS_2026-10-30.md) belong to the earlier `0.4/0.4/0.6` configuration and are retained as historical evidence.
 

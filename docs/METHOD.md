@@ -1,15 +1,16 @@
 # Phương pháp phân đoạn và đối chứng
 
-Tài liệu này mô tả thuật toán triển khai và đối chứng Max–Min. [Bài báo](../BAO_CAO.md) trình bày phương pháp theo cấu trúc khoa học; [hướng dẫn thực nghiệm](EXPERIMENTS.md) mô tả cách chạy và chấm kết quả.
+Tài liệu này mô tả phương pháp chính thức và đối chứng Max–Min. [Tổng hợp nghiên cứu](../FINAL_RESEARCH_SUMMARY.md) trình bày công thức, kết quả và lệnh tái lập.
 
-## Cấu hình đang triển khai
+## Cấu hình benchmark chính thức
 
 | Thành phần | Giá trị | Ý nghĩa |
 |---|---|---|
 | Semantic weight | 0,5 | Trọng số semantic drop đã chuẩn hóa |
 | Size weight | 0,3 | Trọng số ưu tiên độ dài |
-| Linking-risk penalty | 0,6 | Trừ điểm khi khớp dấu hiệu liên kết câu |
-| MIN / TARGET / MAX | 120 / 180 / 240 | Đếm đơn vị phân cách bằng khoảng trắng của phần lõi |
+| Linking-risk penalty | γ = 0 | Có thể bật lại bằng `risk_weight` để tái lập nghiên cứu R |
+| MIN / TARGET / MAX | 129 / 194 / 259 | Content token E5-small của phần lõi |
+| Encoder và tách câu | E5-small 512 token, underthesea 9.5.0 | Cấu hình đóng băng từ review 30/11 |
 | Raw semantic-drop threshold | 0,30 | Ngưỡng cắt tùy chọn khi phần còn lại nằm trong MIN–MAX |
 | Overlap thấp / cao | 0,30 / 0,55 | Cosine quyết định giữ 0, 1 hoặc tối đa 2 câu |
 | Sentence embedding cache | 512 mục | Tái sử dụng vector câu trong luồng chạy thông thường |
@@ -17,7 +18,7 @@ Tài liệu này mô tả thuật toán triển khai và đối chứng Max–Mi
 Trong nhánh văn bản dài, các ứng viên có độ dài phần trái trong MIN–MAX được chấm:
 
 ```text
-F = 0.5 × normalized_semantic_drop + 0.3 × size_score − 0.6 × linking_risk
+F = 0.5 × normalized_semantic_drop + 0.3 × size_score
 ```
 
 Semantic drop thô là trung bình cosine ở hai phía trừ cosine qua ranh giới. Chỉ các điểm có đủ bốn câu lân cận mới có drop hợp lệ. Điểm ngữ nghĩa dùng để xếp hạng được chuẩn hóa min–max trong tập ứng viên hợp lệ; trường hợp thiếu ngữ cảnh, không có drop hoặc không có biến thiên được gán 0. Size score có dạng tam giác, đạt đỉnh ở TARGET và được làm tròn hai chữ số thập phân. `linking_risk` nhận 0 hoặc 1 từ luật khớp dấu hiệu liên kết, không phải xác suất hay bộ phân tích cú pháp.
@@ -51,8 +52,8 @@ Tạo/lấy embedding câu — _encode_sentence(sentence) → model.encode(...)
                     → calculate_semantic_similarity_drop(s1, s2, s3, s4)
       ↓
 Chọn điểm cắt theo độ dài phần còn lại:
-  120–240: select_strong_semantic_boundary(boundaries)
-  > 240:   select_best_boundary(boundaries) → score_boundaries(boundaries)
+  129–259: select_strong_semantic_boundary(boundaries)
+  > 259:   select_best_boundary(boundaries) → score_boundaries(boundaries)
       ↓
 Cắt đoạn — split_at_boundary(sentences, boundary)
       ↓
@@ -67,7 +68,7 @@ Còn văn bản chưa xử lý?
       └── Không → Trả về danh sách chunk
 ```
 
-Sơ đồ thể hiện dòng dữ liệu khi cần xét điểm cắt. Các bước tính ngữ nghĩa được gọi bên trong hàm chọn/chấm điểm, không phải một lượt encode sẵn toàn bộ tài liệu. Phần còn lại dưới 120 được giữ nguyên; trường hợp không chọn được điểm cắt cũng đi thẳng đến ghép và lưu chunk.
+Sơ đồ thể hiện dòng dữ liệu khi cần xét điểm cắt. Hàm chọn biên dùng các embedding câu đã cache khi có thể. Thuật toán giữ nguyên phần còn lại dưới 129 token hoặc khi không chọn được điểm cắt.
 
 ### 2. Tiến trình xử lý
 
@@ -77,7 +78,7 @@ Sơ đồ thể hiện dòng dữ liệu khi cần xét điểm cắt. Các bư�
 
 **Đầu vào:** văn bản cần phân đoạn.
 
-**Xử lý:** loại khoảng trắng ở hai đầu và tách câu dựa trên dấu kết thúc câu `.`, `?`, `!` có khoảng trắng theo sau. Giữ thứ tự và dấu câu.
+**Xử lý:** dùng underthesea và căn chỉnh đầu ra với offset nguồn. Giữ thứ tự và dấu câu. API tương thích có chế độ tách bằng biểu thức chính quy.
 
 **Đầu ra:** danh sách câu có thứ tự.
 
@@ -103,7 +104,7 @@ S0 | S1 | S2 | S3 | ... | Sn
        Các điểm cắt ứng viên
 ```
 
-Nếu toàn bộ phần còn lại ngắn hơn 120 đơn vị độ dài, giữ nguyên thành một đoạn và chuyển đến bước 6, không cần tạo hay xét điểm cắt.
+Nếu toàn bộ phần còn lại ngắn hơn 129 content token, giữ nguyên thành một đoạn và chuyển đến bước 6.
 
 #### Bước 3. Tạo embedding và tính độ tương đồng giữa các câu
 
@@ -111,7 +112,7 @@ Nếu toàn bộ phần còn lại ngắn hơn 120 đơn vị độ dài, giữ 
 
 **Đầu vào:** các câu cần so sánh quanh điểm cắt.
 
-**Xử lý:** dùng mô hình `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` chuyển từng câu thành vector embedding. Sau đó tính cosine similarity giữa hai vector để đo liên kết ngữ nghĩa của cặp câu.
+**Xử lý:** dùng encoder E5-small chung trong benchmark để biểu diễn câu. Cosine giữa hai vector đo liên kết ngữ nghĩa của cặp câu. Demo và API mặc định cũ vẫn có thể dùng MiniLM.
 
 ```text
 Câu bên trái  → _encode_sentence() → Vector bên trái ─┐
@@ -133,9 +134,9 @@ Câu bên phải → _encode_sentence() → Vector bên phải ─┘
 |---|---|---|
 | Độ dài | `calculate_size_score(token_count)` | Điểm phù hợp với kích thước chunk mục tiêu |
 | Ngữ nghĩa | `calculate_boundary_semantic_drop(boundary)` → `calculate_semantic_similarity_drop(s1, s2, s3, s4)` | Mức suy giảm liên kết tại điểm cắt, dựa trên điểm tương đồng của bước 3 |
-| Phụ thuộc câu | `dependency_risk(left_text, right_text)` | Nguy cơ tách rời hai câu có liên hệ như “nếu–thì”, “tuy–nhưng” |
+| Phụ thuộc câu đã khảo sát | `dependency_risk(left_text, right_text)` | Khớp dấu hiệu như “nếu–thì”, “tuy–nhưng”. Hệ số trong benchmark chính thức bằng 0 |
 
-Đối với nhánh văn bản dài trên 240, `normalize_semantic_drops(boundaries)` chuẩn hoá mức suy giảm ngữ nghĩa giữa các ứng viên hợp lệ; `score_boundaries(boundaries)` kết hợp điểm độ dài, ngữ nghĩa và phụ thuộc thành danh sách điểm tổng hợp.
+Với phần văn bản còn lại dài hơn 259 token, `normalize_semantic_drops(boundaries)` chuẩn hóa suy giảm ngữ nghĩa giữa các ứng viên hợp lệ. `score_boundaries(boundaries)` kết hợp điểm ngữ nghĩa và độ dài theo cấu hình chính thức.
 
 **Đầu ra:** mức suy giảm ngữ nghĩa hoặc điểm tổng hợp để xếp hạng điểm cắt. Tín hiệu thực sự sử dụng phụ thuộc vào nhánh lựa chọn ở bước 5; không phải mọi điểm cắt đều có đủ ngữ cảnh để đánh giá ngữ nghĩa.
 
@@ -149,11 +150,11 @@ Câu bên phải → _encode_sentence() → Vector bên phải ─┘
 
 | Độ dài phần còn lại | Hàm | Cách xử lý |
 |---|---|---|
-| Dưới 120 | `create_first_chunk()` | Giữ toàn bộ thành một đoạn |
-| Từ 120 đến 240 | `select_strong_semantic_boundary()` | Chọn điểm có suy giảm liên kết ngữ nghĩa lớn nhất, với phần trái dài ít nhất 120; `create_first_chunk()` chỉ cắt khi đủ ngữ cảnh và mức suy giảm đạt 0.30 |
-| Trên 240 | `select_best_boundary()` → `score_boundaries()` | Xếp hạng các điểm có phần trái dài từ 120 đến 240 dựa trên độ dài, ngữ nghĩa và phụ thuộc câu; chọn điểm cao nhất |
+| Dưới 129 | `create_first_chunk()` | Giữ toàn bộ thành một đoạn |
+| Từ 129 đến 259 | `select_strong_semantic_boundary()` | Cắt ở biên có semantic drop thô lớn nhất nếu đủ bốn câu, phần trái dài ít nhất 129 token và drop đạt 0,30 |
+| Trên 259 | `select_best_boundary()` → `score_boundaries()` | Chọn ứng viên có điểm cao nhất trong khoảng 129–259 token |
 
-Trong nhánh trên 240, độ dài mục tiêu là 180. Phụ thuộc câu làm giảm điểm của ứng viên. Trong nhánh 120–240, quyết định cắt chỉ dựa trên ngữ nghĩa và điều kiện độ dài, chưa xét phụ thuộc câu.
+Độ dài mục tiêu là 194 token trong nhánh có trọng số. Nhánh 129–259 dùng semantic drop thô cùng điều kiện độ dài. Ablation No Semantic Score giữ nguyên nhánh này và cosine chọn overlap. Ablation No Size Score vẫn lọc ứng viên theo khoảng độ dài và giữ nguyên logic của cả ba nhánh.
 
 Nếu không tìm được điểm cắt phù hợp, giữ toàn bộ phần còn lại thành một đoạn.
 
@@ -251,8 +252,8 @@ Các tiêu chí gồm: cắt đúng vị trí bắt buộc, giữ nguyên vị t
 
 ### 5. Quy ước khi đọc pipeline
 
-- Độ dài 120, 180 và 240 được đo bằng số đơn vị phân cách bởi khoảng trắng, chưa phải token theo tokenizer của mô hình.
-- Khoảng 120–240 áp dụng khi chọn điểm cắt; chưa bảo đảm kích thước chunk cuối cùng vì overlap được thêm sau đó và có trường hợp không tìm được điểm cắt.
+- Độ dài 129/194/259 đo bằng tokenizer E5-small trên chuỗi core ghép, không cộng token từng câu riêng lẻ.
+- Khoảng 129–259 giới hạn các biên được chấm. Chunk đầu ra có thể dài hơn do overlap hoặc fallback giữ phần còn lại.
 - Các câu được ghép bằng dấu cách nên đầu ra không giữ nguyên định dạng xuống dòng của văn bản gốc.
 
 ## Đối chứng Max–Min

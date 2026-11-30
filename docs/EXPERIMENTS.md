@@ -1,8 +1,10 @@
 # Thực nghiệm và tái lập
 
-Review ngày 30/11/2026 dùng benchmark E5-small 512 token và cấu hình đóng băng từ lần chạy ngày 29/11. Các mục sau phần tái lập ghi lại giao thức MiniLM của bản thảo tháng 11 để đối chiếu lịch sử. Chạy các lệnh từ thư mục gốc dự án bằng Python của môi trường dự án. [Kết quả review và bảng dùng cho báo cáo Word](../REVIEW_SUMMARY.md).
+Phiên bản chính thức chạy lại Proposed với γ = 0 trên hai góc nhìn XQuAD và hai lát MLQA tiếng Việt. Giữ encoder E5-small 512 token, corpus, baseline, target 282 đã đóng băng trên dev và hai chính sách budget của review. Mục dưới ghi lại các giao thức lịch sử dùng để đối chiếu. [Kết quả chính thức và lệnh tái lập](../FINAL_RESEARCH_SUMMARY.md) · [Artifact chính thức](../evaluation/results/final_research_20261130).
 
 ## Tái lập review 512 token
+
+Review ngày 30/11/2026 kế thừa cấu hình từ lần chạy ngày 29/11. Chạy các lệnh từ thư mục gốc dự án bằng Python của môi trường dự án. [Kết quả review lịch sử](../REVIEW_SUMMARY.md).
 
 Giao thức chính dùng Multilingual E5-small tại revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`, CPU, batch 16, 5 luồng PyTorch, underthesea 9.5.0, và kích thước core min/target/max 129/194/259 encoder token. MLQA held-out dùng batch 12 và 3 luồng như lần chạy ngày 29/11. Target 282 của Fixed-size matched length được tái tạo trên XQuAD dev. Dùng cùng encoder, cosine retriever và ranking toàn corpus cho hai chính sách. Budget 400/800 đếm chuỗi chunk đầy đủ đã ghép bằng hai ký tự xuống dòng, gồm special token và phần overlap lặp lại. Query và hướng dẫn prompt nằm ngoài budget. [Protocol của lần chạy](../evaluation/results/followup_20261130/main_checked/protocol.json).
 

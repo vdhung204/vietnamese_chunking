@@ -1,0 +1,12 @@
+method,overflow_mean_token_length,overflow_median_token_length,overflow_p95_token_length,overflow_maximum_token_length,overflow_overflow_count,overflow_overflow_rate,overflow_encoder_max_seq_length,overflow_chunk_overflow_count,overflow_chunk_count,overflow_chunks_changed_by_overflow,overflow_overflow_split_segments,overflow_pooled_passage_chunks,overflow_actual_truncation_count,overflow_overflow_policy
+Proposed,92.18613485280152,50.0,310,401,0,0.0,512,0,214,0,0,0,0,pool
+Max-Min,87.03917525773196,45.0,120,2457,38,0.03917525773195876,512,38,38,0,0,38,0,pool
+Max-Min capped,75.98212689901698,48.0,246,296,0,0.0,512,0,187,0,0,0,0,pool
+Fixed-size 180 + sentence overlap,255.2864864864865,266.0,316,363,0,0.0,512,0,185,0,0,0,0,pool
+Fixed-size matched length,244.6424870466321,263.0,284,295,0,0.0,512,0,193,0,0,0,0,pool
+Paragraph Chunking,213.51052631578946,190.0,384,854,2,0.010526315789473684,512,2,190,0,0,2,0,pool
+No Semantic Score,91.78842504743832,50.0,303,431,0,0.0,512,0,209,0,0,0,0,pool
+No Size Score,92.11882129277566,50.0,309,415,0,0.0,512,0,214,0,0,0,0,pool
+Fixed Overlap 1,84.32350142721218,50.0,260,363,0,0.0,512,0,214,0,0,0,0,pool
+Fixed Overlap 2,92.0104662226451,50.0,310,401,0,0.0,512,0,214,0,0,0,0,pool
+No Overlap,76.6489058039962,50.0,220,295,0,0.0,512,0,214,0,0,0,0,pool

@@ -3,6 +3,7 @@
 import argparse
 from dataclasses import asdict
 from datetime import datetime
+from functools import partial
 import hashlib
 import importlib.metadata
 import json
@@ -30,9 +31,17 @@ from sentence_splitter import split_sentences
 
 
 DEFAULT_CONFIG = ROOT / "evaluation/configs/review_e5_small_underthesea.json"
+FINAL_CONFIG = ROOT / "evaluation/configs/final_e5_small_underthesea.json"
 DEV = XQUAD / "paragraph/dev/documents.json"
 METHODS = ("proposed", "maxmin", "maxmin-capped", "fixed180", "matched", "paragraph")
 BUDGETS = (400, 800)
+ABLATIONS = {
+    "No Semantic Score": {"scoring_weights": (0.0, 0.3)},
+    "No Size Score": {"scoring_weights": (0.5, 0.0)},
+    "Fixed Overlap 1": {"fixed_overlap": 1},
+    "Fixed Overlap 2": {"fixed_overlap": 2},
+    "No Overlap": {"fixed_overlap": 0},
+}
 
 
 def _prime_sentences(documents, encoder, splitter):
@@ -74,6 +83,19 @@ def match_length(dev, config, encoder):
         "target": best, "proposed_mean_dev_tokens": desired, "matched_mean_dev_tokens": measurements[best],
         "dev_sha256": sha256(DEV), "candidate_target_to_mean": measurements,
     }
+
+
+def matched_length_calibration(saved, dev, config, encoder):
+    frozen = saved.get("frozen_matched_length")
+    if frozen is None:
+        return match_length(dev, config, encoder)
+    path = ROOT / frozen["reference_protocol"]
+    if sha256(path) != frozen["reference_sha256"]:
+        raise ValueError("Frozen matched-length protocol checksum differs")
+    calibration = read_json(path)["matched_length_calibration"]
+    if calibration["target"] != frozen["target"] or calibration["dev_sha256"] != sha256(DEV):
+        raise ValueError("Frozen matched-length target or development corpus differs")
+    return calibration
 
 
 def _input_digest(rows):
@@ -137,6 +159,8 @@ def main():
                         help="Evaluate stop and skip on the same complete rankings")
     parser.add_argument("--reference-budget-count", action="store_true",
                         help="Tokenize every trial as one joined string without the pinned review shortcut")
+    parser.add_argument("--ablations", action="store_true",
+                        help="Add the five single-component variants to the benchmark")
     args = parser.parse_args()
     policies = (("stop_before_overflow", "skip_overflow") if args.compare_budget_policies
                 else (args.budget_policy,))
@@ -152,7 +176,11 @@ def main():
     import torch
     torch.set_num_threads(args.threads)
     saved = read_json(args.chunking_config)
-    config = ChunkingConfig(**(saved["chunking"] | {"risk_weight": 0.6}))
+    config = ChunkingConfig(**({"risk_weight": 0.6} | saved["chunking"]))
+    if args.ablations and (config.risk_weight != 0.0 or "stress" in args.views):
+        parser.error("--ablations requires an explicit zero-risk configuration and retrieval views")
+    if "stress" in args.views and config.risk_weight != 0.6:
+        parser.error("The historical stress comparison requires risk_weight=0.6")
     if (config.length_unit, config.sentence_splitter) != ("encoder_tokens", "underthesea"):
         parser.error("The review requires a dev-calibrated encoder-token / underthesea config")
     model = saved["encoder"]
@@ -169,10 +197,10 @@ def main():
                         ReviewBudgetTokenizer(reference.tokenizer, reference.name))
     use_shortcut = getattr(budget_tokenizer, "additive", False)
 
-    print("Matching baseline length on the XQuAD dev split", flush=True)
+    print("Preparing matched-length baseline from the XQuAD dev protocol", flush=True)
     dev = read_json(DEV)
     _prime_sentences(dev, encoder, config.sentence_splitter)
-    calibration = match_length(dev, config, encoder)
+    calibration = matched_length_calibration(saved, dev, config, encoder)
     print(f"Matched target={calibration['target']} tokens", flush=True)
     args.output_dir.mkdir(parents=True, exist_ok=False)
     source_files = [
@@ -186,6 +214,12 @@ def main():
         "code_sha256": {path.relative_to(ROOT).as_posix(): sha256(path) for path in sorted(source_files)},
         "config_file": args.chunking_config.name, "config_sha256": sha256(args.chunking_config),
         "chunking": asdict(config), "matched_length_calibration": calibration,
+        "frozen_matched_length": saved.get("frozen_matched_length"),
+        "proposed_components": {
+            "semantic_weight": 0.5, "size_weight": 0.3,
+            "risk_weight": config.risk_weight, "fixed_overlap": None,
+        },
+        "ablations": ABLATIONS if args.ablations else {},
         "encoder": encoder.provenance(), "threads": args.threads, "python": platform.python_version(),
         "dependencies": {name: importlib.metadata.version(name) for name in
                          ("underthesea", "sentence-transformers", "transformers", "torch", "numpy", "scikit-learn")},
@@ -214,6 +248,9 @@ def main():
         _prime_sentences(documents, encoder, config.sentence_splitter)
         print(f"Running {view}: {len(documents)} documents, {len(questions)} questions", flush=True)
         chunkers = _chunker_list(methods, config, encoder, calibration["target"])
+        if args.ablations:
+            chunkers.extend((name, partial(semantic_chunk, config=config, encoder=encoder, **overrides))
+                            for name, overrides in ABLATIONS.items())
         report = compare_rag(
             documents, questions, embedder, chunkers, budget_tokenizer=budget_tokenizer,
             budgets=BUDGETS, budget_policies=policies, compact_evidence=True,

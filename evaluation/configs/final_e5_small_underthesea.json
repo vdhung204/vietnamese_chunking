@@ -1,0 +1,20 @@
+{
+  "chunking": {
+    "minimum": 129,
+    "target": 194,
+    "maximum": 259,
+    "length_unit": "encoder_tokens",
+    "sentence_splitter": "underthesea",
+    "risk_weight": 0.0
+  },
+  "encoder": {
+    "model_name": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "overflow_policy": "pool",
+  "frozen_matched_length": {
+    "target": 282,
+    "reference_protocol": "evaluation/results/followup_20261130/main_checked/protocol.json",
+    "reference_sha256": "278bba5fa7c2ab1bf33a256f260a35179f12f138ec7f9033d5cc367448dcd465"
+  }
+}

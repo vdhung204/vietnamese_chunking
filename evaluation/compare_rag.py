@@ -81,13 +81,16 @@ def compare_rag(documents, questions, embedder, chunkers, top_k=5, llm=None,
         retrieval_time = perf_counter() - start
         metrics = evaluate_retrieval(questions, rankings, pipeline.chunks, documents)
         method_contexts = []
+        context_budget_time = 0.0
         if budget_tokenizer is not None:
+            start = perf_counter()
             method_contexts = evaluate_context_budgets(
                 questions, rankings, pipeline.chunks, budget_tokenizer,
                 budgets=budgets, policies=budget_policies,
                 documents=documents_for_offsets or documents,
                 retain_context=not compact_evidence,
             )
+            context_budget_time = perf_counter() - start
             if reference_indexes:
                 reference_rows = evaluate_context_budgets(
                     [questions[i] for i in reference_indexes], [rankings[i] for i in reference_indexes],
@@ -161,6 +164,7 @@ def compare_rag(documents, questions, embedder, chunkers, top_k=5, llm=None,
             embedding_time=pipeline.embedding_time,
             indexing_time=pipeline.chunking_time + pipeline.embedding_time,
             retrieval_time=retrieval_time,
+            context_budget_time=context_budget_time,
             generation_time=generation_time,
             encoder_overflow_statistics=overflow_stats,
             chunks=pipeline.chunks,
