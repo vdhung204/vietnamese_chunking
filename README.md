@@ -35,6 +35,6 @@ python -m venv .venv
 
 Mở [localhost:8501](http://localhost:8501), dán một bài viết tiếng Việt, chọn **Ours** và nhấn **Chia đoạn và tạo chỉ mục**. Chuyển sang **Max–Min** rồi tạo lại chỉ mục để xem hai thuật toán cắt cùng bài viết ở đâu. Demo tải MiniLM trong lần tạo chỉ mục đầu tiên.
 
-Để sinh câu trả lời trong thẻ **Hỏi đáp RAG**, chạy Ollama cục bộ và tải mô hình bằng `ollama pull qwen2.5:3b`. Bạn vẫn có thể xem từng đoạn và kết quả truy xuất khi chưa cài Ollama.
+Sau khi tạo chỉ mục, mở thẻ **Hỏi đáp RAG**, nhập câu hỏi và chọn số đoạn **Top-k**. Bấm **Chỉ truy xuất** để xem các đoạn liên quan và điểm cosine, hoặc **Trả lời bằng Qwen** để sinh câu trả lời từ các đoạn đó. Chế độ trả lời dùng `qwen2.5:3b` qua Ollama cục bộ. Nếu máy chưa có model, tải bằng `ollama pull qwen2.5:3b`.
 
 **Dữ liệu và ghi công.** Thực nghiệm sử dụng XQuAD tiếng Việt (CC BY-SA 4.0) và MLQA tiếng Việt (CC BY-SA 3.0). Phương pháp đối chứng Max–Min dựa trên công trình của Kiss, Nagy và Szilágyi (2025). [Dữ liệu XQuAD](data/benchmark/xquad_vi/README.md) · [Nguồn MLQA](https://github.com/facebookresearch/MLQA) · [Tài liệu phương pháp](docs/METHOD.md)

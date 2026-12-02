@@ -12,14 +12,18 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'src'))
 
 from gui.chunkers import OursSettings, configured_ours
+from rag.llm_client import OllamaClient
 
 st.set_page_config(page_title='Vietnamese Chunking Lab', page_icon='🧩', layout='wide')
 
 
 @st.cache_resource
 def shared_embedder():
+    from encoder import EncoderConfig, get_default_encoder
     from rag.embedder import SharedEmbedder
-    return SharedEmbedder()
+
+    encoder = get_default_encoder(EncoderConfig(overflow_policy='split'))
+    return SharedEmbedder(encoder=encoder)
 
 
 def reset_settings():
@@ -77,72 +81,89 @@ if st.button('Chia đoạn và tạo chỉ mục', type='primary', key='index_bu
         st.error(f'Không thể xử lý văn bản: {exc}')
 
 run = st.session_state.get('run')
-if run is None:
-    st.info('Nhập văn bản, chọn chiến lược rồi bấm “Chia đoạn và tạo chỉ mục” để bắt đầu.')
-    st.stop()
-
-stale = signature != run['signature']
+stale = run is not None and signature != run['signature']
 if stale:
-    st.warning('Bạn đã đổi văn bản hoặc cấu hình. Kết quả bên dưới thuộc lần chạy trước; hãy tạo lại chỉ mục để truy xuất.')
-pipeline = run['pipeline']
-st.subheader(f"Kết quả lần chạy: {run['strategy']}")
-cols = st.columns(4)
-cols[0].metric('Số chunk', len(pipeline.chunks))
-cols[1].metric('Độ dài TB', f"{sum(len(c['text'].split()) for c in pipeline.chunks) / len(pipeline.chunks):.1f}")
-cols[2].metric('Chunking', f'{pipeline.chunking_time:.3f} s')
-cols[3].metric('Embedding / index', f'{pipeline.embedding_time:.3f} s')
-chunks_tab, retrieval_tab = st.tabs(['Các chunk', 'Hỏi đáp RAG'])
-
-with chunks_tab:
-    with st.expander('Cấu hình đã chạy'):
-        st.json(run['config'])
-    for i, chunk in enumerate(pipeline.chunks, 1):
-        with st.expander(f"Chunk {i} · {len(chunk['text'].split())} đơn vị độ dài", expanded=True):
-            st.text(chunk['text'])
+    st.warning('Văn bản hoặc cấu hình đã thay đổi. Hãy tạo lại chỉ mục trước khi truy xuất.')
+if run is not None:
+    pipeline = run['pipeline']
+    st.subheader(f"Kết quả lần chạy: {run['strategy']}")
+    cols = st.columns(4)
+    cols[0].metric('Số chunk RAG', len(pipeline.chunks))
+    cols[1].metric('Độ dài TB', f"{sum(len(c['text'].split()) for c in pipeline.chunks) / len(pipeline.chunks):.1f}")
+    cols[2].metric('Chunking', f'{pipeline.chunking_time:.3f} s')
+    cols[3].metric('Embedding / index', f'{pipeline.embedding_time:.3f} s')
+retrieval_tab, chunks_tab = st.tabs(['Hỏi đáp RAG', 'Các chunk'])
 
 with retrieval_tab:
-    st.caption('Nhập câu hỏi rồi bấm Trả lời: hệ thống tự truy xuất context và gọi Qwen 2.5 3B qua Ollama local.')
+    client = OllamaClient()
+    st.caption(f'Mô hình trả lời qua Ollama cục bộ · `{client.config.model}`')
+    if run is None:
+        st.info('Dán văn bản rồi bấm “Chia đoạn và tạo chỉ mục” để bắt đầu hỏi đáp.')
+    can_query = run is not None and not stale
     with st.form('query_form'):
-        question = st.text_input('Câu hỏi', placeholder='Bạn muốn tìm thông tin gì?', key='question')
-        top_k = st.number_input('Top-k', min_value=1, max_value=100, value=5, step=1, key='top_k')
-        search = st.form_submit_button('Trả lời', disabled=stale)
-    if search:
+        question = st.text_input('Câu hỏi', placeholder='Bạn muốn tìm thông tin gì?', key='question',
+                                 disabled=not can_query)
+        top_k = st.number_input('Top-k', min_value=1, max_value=100, value=5, step=1, key='top_k',
+                                disabled=not can_query)
+        answer_column, search_column = st.columns(2)
+        with answer_column:
+            answer_requested = st.form_submit_button('Trả lời bằng Qwen', type='primary', disabled=not can_query)
+        with search_column:
+            search_requested = st.form_submit_button('Chỉ truy xuất', disabled=not can_query)
+    if answer_requested or search_requested:
         if not question.strip():
             st.error('Hãy nhập câu hỏi.')
         else:
             st.session_state.pop('retrieval', None)
             try:
                 from evaluation.rag_retrieval import build_rag_prompt
-                from rag.llm_client import OllamaClient
                 with st.spinner('Đang truy xuất…'):
                     retrieved = pipeline.retrieve(question, top_k)
-                st.session_state['retrieval'] = dict(question=question, top_k=top_k,
+                result = dict(question=question, top_k=top_k,
                     retrieved=retrieved, prompt=build_rag_prompt(question, retrieved))
-                result = st.session_state['retrieval']
-                client = OllamaClient()
-                try:
-                    with st.spinner('Đang chờ Qwen sinh câu trả lời…'):
-                        result['answer'] = client.generate(result['prompt'])
-                    result['generation'] = dict(**asdict(client.config), base_url=client.base_url)
-                except Exception as exc:
-                    result['generation_error'] = str(exc)
+                st.session_state['retrieval'] = result
             except Exception as exc:
                 st.error(f'Không thể truy xuất: {exc}')
-    retrieval = st.session_state.get('retrieval')
+            else:
+                if answer_requested:
+                    try:
+                        with st.spinner('Đang chờ Qwen sinh câu trả lời…'):
+                            result['answer'] = client.generate(result['prompt'])
+                        result['generation'] = dict(**asdict(client.config), base_url=client.base_url)
+                    except Exception as exc:
+                        result['generation_error'] = str(exc)
+    retrieval = st.session_state.get('retrieval') if can_query else None
     if retrieval:
         st.write(f"Kết quả cho câu hỏi: {retrieval['question']}")
-        st.subheader('Câu trả lời')
         if 'answer' in retrieval:
+            st.subheader('Câu trả lời')
             st.write(retrieval['answer'])
         elif 'generation_error' in retrieval:
             st.error(f"Không thể sinh câu trả lời: {retrieval['generation_error']}")
-            st.caption('Context đã truy xuất được giữ bên dưới. Kiểm tra Ollama rồi bấm Trả lời để thử lại.')
+            st.caption('Bạn vẫn xem được các đoạn đã truy xuất bên dưới.')
         st.subheader(f"Context truy xuất · {len(retrieval['retrieved'])} chunk / top-k {retrieval['top_k']}")
         for chunk in retrieval['retrieved']:
             with st.expander(f"Hạng {chunk['rank']} · {chunk['chunk_id']} · cosine {chunk['score']:.4f}", expanded=True):
                 st.text(chunk['text'])
         with st.expander('Prompt đã ghép từ context'):
             st.code(retrieval['prompt'], language=None)
+
+with chunks_tab:
+    if run is None:
+        st.info('Các đoạn văn bản sẽ xuất hiện sau khi tạo chỉ mục.')
+    else:
+        if pipeline.overflow_split_chunks:
+            limit = pipeline.embedder.encoder.max_seq_length
+            st.caption(f'Đã tách {pipeline.overflow_split_chunks} đoạn dài thành '
+                       f'{pipeline.overflow_split_segments} đoạn nhỏ để vừa giới hạn {limit} token của MiniLM.')
+        with st.expander('Cấu hình đã chạy'):
+            st.json(run['config'])
+        for i, chunk in enumerate(pipeline.chunks, 1):
+            with st.expander(f"Chunk {i} · {chunk['encoder_input_tokens']} token MiniLM", expanded=True):
+                st.text(chunk['text'])
+
+if run is None:
+    st.stop()
 
 payload = dict(strategy=run['strategy'], parameters=run['config'], input_text=run['signature'][0],
                chunks=pipeline.chunks, chunking_time=pipeline.chunking_time,
